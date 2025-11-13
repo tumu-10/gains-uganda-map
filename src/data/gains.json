@@ -1,0 +1,472 @@
+[
+  {
+    "id": "kampala",
+    "name": "Kampala",
+    "region": "Central",
+    "coordinates": [0.3476, 32.5825],
+    "gains": {
+      "transport": [
+        "150 km of tarmacked roads",
+        "5 new flyovers and interchanges",
+        "Northern Bypass upgrade completed",
+        "Kampala-Entebbe Expressway"
+      ],
+      "health": [
+        "4 new health centers upgraded to HC IV",
+        "Mulago National Referral Hospital expansion",
+        "12 community health posts established",
+        "COVID-19 treatment centers"
+      ],
+      "education": [
+        "25 primary schools renovated",
+        "8 secondary schools constructed",
+        "Makerere University infrastructure upgrade",
+        "Free secondary education programs"
+      ],
+      "water": [
+        "300 safe water sources installed",
+        "Lake Victoria water treatment expansion",
+        "85% urban water coverage"
+      ],
+      "security": [
+        "3 new police stations",
+        "CCTV surveillance network expanded",
+        "Community policing centers"
+      ],
+      "sports": [
+        "Nakivubo Stadium redevelopment",
+        "Lugogo Cricket Oval upgrades",
+        "Youth sports facilities in 5 divisions"
+      ],
+      "trade": [
+        "New modern markets: Nakawa, St. Balikuddembe",
+        "SME support centers",
+        "Industrial parks development"
+      ]
+    },
+    "futureProjects": [
+      "Kampala Light Rail Transit System (2026-2028)",
+      "Lubigi Sewage Treatment Plant expansion",
+      "Kampala Capital City Master Plan implementation"
+    ]
+  },
+  {
+    "id": "mbarara",
+    "name": "Mbarara",
+    "region": "Western",
+    "coordinates": [-0.6010, 30.6575],
+    "gains": {
+      "transport": [
+        "85 km of tarmacked roads",
+        "Mbarara-Katuna highway upgrade",
+        "Rural feeder roads: 120 km"
+      ],
+      "health": [
+        "Mbarara Regional Referral Hospital expansion",
+        "8 health centers upgraded",
+        "Maternal health units in 15 sub-counties"
+      ],
+      "education": [
+        "30 primary schools constructed",
+        "Mbarara University expansion",
+        "10 vocational training centers"
+      ],
+      "water": [
+        "250 safe water sources",
+        "5 valley tanks constructed",
+        "Piped water to 60% of district"
+      ],
+      "security": [
+        "2 new police stations",
+        "Border patrol units"
+      ],
+      "sports": [
+        "Mbarara City Stadium renovation",
+        "District sports facilities in 8 sub-counties"
+      ],
+      "trade": [
+        "New central market",
+        "Livestock auction facilities",
+        "Agricultural cooperatives support"
+      ]
+    },
+    "futureProjects": [
+      "Mbarara City infrastructure development (2026-2030)",
+      "Regional hospital cancer center",
+      "Dairy processing industrial park"
+    ]
+  },
+  {
+    "id": "gulu",
+    "name": "Gulu",
+    "region": "Northern",
+    "coordinates": [2.7747, 32.2990],
+    "gains": {
+      "transport": [
+        "70 km of tarmacked roads",
+        "Gulu-Kitgum highway",
+        "Community access roads: 95 km"
+      ],
+      "health": [
+        "Gulu Regional Referral Hospital upgrade",
+        "10 health centers constructed",
+        "Mobile health clinics in remote areas"
+      ],
+      "education": [
+        "40 primary schools built",
+        "Gulu University expansion",
+        "Skills training centers for youth"
+      ],
+      "water": [
+        "180 boreholes drilled",
+        "Water for Production schemes",
+        "70% access to safe water"
+      ],
+      "security": [
+        "3 police posts established",
+        "Peace and reconciliation programs"
+      ],
+      "sports": [
+        "Gulu Youth Development Center",
+        "District football pitches: 12 constructed"
+      ],
+      "trade": [
+        "Agricultural market centers",
+        "Cotton ginneries support",
+        "Cross-border trade facilities"
+      ]
+    },
+    "futureProjects": [
+      "Northern Uganda Development Initiative (2026-2031)",
+      "Gulu Logistics Hub",
+      "Agricultural processing zones"
+    ]
+  },
+  {
+    "id": "mbale",
+    "name": "Mbale",
+    "region": "Eastern",
+    "coordinates": [1.0644, 34.1753],
+    "gains": {
+      "transport": [
+        "60 km of tarmacked roads",
+        "Mbale-Soroti highway upgrade",
+        "Mountain access roads improved"
+      ],
+      "health": [
+        "Mbale Regional Referral Hospital modernization",
+        "12 health centers upgraded",
+        "Community health worker programs"
+      ],
+      "education": [
+        "35 primary schools renovated",
+        "Islamic University expansion",
+        "Technical schools: 5 new facilities"
+      ],
+      "water": [
+        "Mount Elgon water schemes",
+        "200 protected springs",
+        "Piped water coverage: 65%"
+      ],
+      "security": [
+        "Mountain rescue units",
+        "2 police stations"
+      ],
+      "sports": [
+        "Mbale Stadium upgrades",
+        "Mountain climbing infrastructure"
+      ],
+      "trade": [
+        "Coffee processing facilities",
+        "Regional trade center",
+        "SME hubs for women and youth"
+      ]
+    },
+    "futureProjects": [
+      "Elgon Investment Zone (2026-2029)",
+      "Coffee value addition centers",
+      "Tourism infrastructure on Mt. Elgon"
+    ]
+  },
+  {
+    "id": "hoima",
+    "name": "Hoima",
+    "region": "Western",
+    "coordinates": [1.4331, 31.3524],
+    "gains": {
+      "transport": [
+        "95 km of tarmacked roads",
+        "Hoima-Kaiso-Tonya highway",
+        "Oil roads network expansion"
+      ],
+      "health": [
+        "Hoima Regional Referral Hospital expansion",
+        "6 health centers built",
+        "Oil industry health facilities"
+      ],
+      "education": [
+        "20 primary schools constructed",
+        "Petroleum training institutes",
+        "Skills development centers: 4 new"
+      ],
+      "water": [
+        "Lake Albert water schemes",
+        "150 safe water sources",
+        "Industrial water supply systems"
+      ],
+      "security": [
+        "Oil region security infrastructure",
+        "2 police stations"
+      ],
+      "sports": [
+        "Hoima City Stadium (NEW - Modern facility)",
+        "Youth sports complexes: 3 built"
+      ],
+      "trade": [
+        "Oil and gas support services hub",
+        "Modern markets: 2 constructed",
+        "Business incubation centers"
+      ],
+      "infrastructure": [
+        "Hoima International Airport (NEW - Operational 2024)",
+        "Hoima City status granted",
+        "Industrial park for oil services"
+      ]
+    },
+    "futureProjects": [
+      "Oil refinery development (2026-2030)",
+      "Albertine Region roads network expansion",
+      "Tourism infrastructure on Lake Albert"
+    ]
+  },
+  {
+    "id": "jinja",
+    "name": "Jinja",
+    "region": "Eastern",
+    "coordinates": [0.4244, 33.2040],
+    "gains": {
+      "transport": [
+        "Jinja-Kamuli highway",
+        "80 km tarmacked roads",
+        "Bridge infrastructure improvements"
+      ],
+      "health": [
+        "Jinja Regional Referral Hospital upgrade",
+        "9 health centers modernized",
+        "Industrial workers health services"
+      ],
+      "education": [
+        "28 schools constructed",
+        "Busitema University infrastructure",
+        "Technical institutes: 6 upgraded"
+      ],
+      "water": [
+        "Nile water schemes",
+        "Industrial water supply",
+        "75% safe water access"
+      ],
+      "security": [
+        "Industrial area security",
+        "3 police posts"
+      ],
+      "sports": [
+        "Jinja Stadium renovation",
+        "Water sports facilities at Nile"
+      ],
+      "trade": [
+        "Industrial park expansion",
+        "Export processing zones",
+        "Tourism and hospitality centers"
+      ]
+    },
+    "futureProjects": [
+      "Jinja-Kampala Industrial Corridor (2026-2030)",
+      "Nile Bridge expansion",
+      "Regional logistics hub"
+    ]
+  },
+  {
+    "id": "fort-portal",
+    "name": "Fort Portal",
+    "region": "Western",
+    "coordinates": [0.6710, 30.2750],
+    "gains": {
+      "transport": [
+        "Fort Portal-Bundibugyo road",
+        "55 km tourism roads",
+        "Mountain access roads"
+      ],
+      "health": [
+        "Fort Portal Regional Hospital upgrade",
+        "7 health centers built",
+        "Tourism health services"
+      ],
+      "education": [
+        "Mountains of the Moon University expansion",
+        "18 schools constructed",
+        "Tourism training institutes"
+      ],
+      "water": [
+        "Crater lakes water schemes",
+        "120 protected springs",
+        "60% safe water coverage"
+      ],
+      "security": [
+        "Tourism police units",
+        "2 police stations"
+      ],
+      "sports": [
+        "Sports tourism facilities",
+        "District stadium upgrades"
+      ],
+      "trade": [
+        "Tourism markets",
+        "Tea processing facilities",
+        "Cultural center developments"
+      ]
+    },
+    "futureProjects": [
+      "Tourism infrastructure development (2026-2028)",
+      "Rwenzori region conservation projects",
+      "Cultural heritage centers"
+    ]
+  },
+  {
+    "id": "lira",
+    "name": "Lira",
+    "region": "Northern",
+    "coordinates": [2.2397, 32.8997],
+    "gains": {
+      "transport": [
+        "65 km tarmacked roads",
+        "Lira-Alebtong highway",
+        "Market access roads"
+      ],
+      "health": [
+        "Lira Regional Hospital modernization",
+        "11 health centers upgraded",
+        "Mobile health units: 5 operational"
+      ],
+      "education": [
+        "32 primary schools built",
+        "Lira University infrastructure",
+        "Vocational training: 8 centers"
+      ],
+      "water": [
+        "160 boreholes installed",
+        "Piped water schemes",
+        "68% safe water access"
+      ],
+      "security": [
+        "2 police stations built",
+        "Community safety programs"
+      ],
+      "sports": [
+        "Lira Sports Complex",
+        "Youth development centers: 4"
+      ],
+      "trade": [
+        "Agricultural markets: 3 new",
+        "Cotton processing support",
+        "SME development programs"
+      ]
+    },
+    "futureProjects": [
+      "Lango sub-region development plan (2026-2031)",
+      "Agricultural value chains",
+      "Regional economic zones"
+    ]
+  },
+  {
+    "id": "masaka",
+    "name": "Masaka",
+    "region": "Central",
+    "coordinates": [-0.3375, 31.7340],
+    "gains": {
+      "transport": [
+        "Masaka-Mbarara highway",
+        "70 km district roads",
+        "Lake access roads"
+      ],
+      "health": [
+        "Masaka Regional Hospital expansion",
+        "8 health centers modernized",
+        "HIV/AIDS treatment centers"
+      ],
+      "education": [
+        "26 schools constructed",
+        "Bishop Stuart University growth",
+        "Technical training: 5 institutes"
+      ],
+      "water": [
+        "Lake Victoria water schemes",
+        "180 safe water sources",
+        "72% water coverage"
+      ],
+      "security": [
+        "Highway patrol stations",
+        "2 police posts"
+      ],
+      "sports": [
+        "Masaka Sports Arena",
+        "Community sports fields: 8"
+      ],
+      "trade": [
+        "Greater Masaka market",
+        "Fish processing facilities",
+        "Agricultural cooperatives"
+      ]
+    },
+    "futureProjects": [
+      "Masaka City development (2026-2029)",
+      "Lake Victoria economic zone",
+      "Tourism infrastructure"
+    ]
+  },
+  {
+    "id": "arua",
+    "name": "Arua",
+    "region": "West Nile",
+    "coordinates": [3.0197, 30.9108],
+    "gains": {
+      "transport": [
+        "75 km tarmacked roads",
+        "Arua-Koboko-Oraba highway",
+        "Border road infrastructure"
+      ],
+      "health": [
+        "Arua Regional Hospital upgrade",
+        "10 health centers built",
+        "Refugee health services"
+      ],
+      "education": [
+        "30 schools constructed",
+        "Muni University expansion",
+        "Skills training for refugees and locals"
+      ],
+      "water": [
+        "Nile water schemes",
+        "140 boreholes",
+        "65% safe water access"
+      ],
+      "security": [
+        "Border security posts",
+        "3 police stations"
+      ],
+      "sports": [
+        "Arua Hill Stadium upgrades",
+        "Community sports centers"
+      ],
+      "trade": [
+        "Cross-border markets: 2 modern",
+        "Refugee integration programs",
+        "Agricultural export facilities"
+      ]
+    },
+    "futureProjects": [
+      "West Nile region development (2026-2031)",
+      "Border trade infrastructure",
+      "Regional integration programs"
+    ]
+  }
+]
