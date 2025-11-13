@@ -24,18 +24,23 @@ interface MapViewProps {
   selectedDistrict: District | null;
 }
 
-// Custom component to handle map re-centering
-function MapUpdater({ center }: { center: LatLngExpression }) {
-  const map = useMap();
-  useEffect(() => {
-    map.flyTo(center, 9, { duration: 1.5 });
-  }, [center, map]);
-  return null;
-}
+// Custom component to handle map re-centering (removed to avoid context issues)
+// function MapUpdater({ center }: { center: LatLngExpression }) {
+//   const map = useMap();
+//   useEffect(() => {
+//     map.flyTo(center, 9, { duration: 1.5 });
+//   }, [center, map]);
+//   return null;
+// }
 
 const MapView = ({ districts, onDistrictClick, selectedDistrict }: MapViewProps) => {
   const ugandaCenter: LatLngExpression = [1.3733, 32.2903];
   const [mapCenter, setMapCenter] = useState<LatLngExpression>(ugandaCenter);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (selectedDistrict) {
@@ -68,7 +73,7 @@ const MapView = ({ districts, onDistrictClick, selectedDistrict }: MapViewProps)
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        <MapUpdater center={mapCenter} />
+        {/* recenter disabled for stability */}
         {districts.map((district) => (
           // @ts-ignore
           <Marker
