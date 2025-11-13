@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import type { LatLngExpression } from "leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -59,45 +59,43 @@ const MapView = ({ districts, onDistrictClick, selectedDistrict }: MapViewProps)
     shadowSize: [41, 41],
   });
 
+  if (!mounted) return <div className="h-full w-full rounded-lg overflow-hidden shadow-lg" />;
+
   return (
     <div className="h-full w-full rounded-lg overflow-hidden shadow-lg">
-      {/* @ts-ignore */}
       <MapContainer
         center={ugandaCenter}
         zoom={7}
         style={{ height: "100%", width: "100%" }}
         className="z-0"
       >
-        {/* @ts-ignore */}
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
-        {/* recenter disabled for stability */}
-        {districts.map((district) => (
-          // @ts-ignore
-          <Marker
-            key={district.id}
-            position={district.coordinates as LatLngExpression}
-            icon={customIcon}
-            eventHandlers={{
-              click: () => onDistrictClick(district),
-            }}
-          >
-            <Popup>
-              <div className="p-2">
-                <h3 className="font-bold text-lg text-secondary">{district.name}</h3>
-                <p className="text-sm text-muted-foreground">{district.region} Region</p>
-                <button
-                  onClick={() => onDistrictClick(district)}
-                  className="mt-2 text-primary text-sm font-medium hover:underline"
-                >
-                  View Details →
-                </button>
-              </div>
-            </Popup>
-          </Marker>
-        ))}
+            <TileLayer
+              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            />
+            {districts.map((district) => (
+              <Marker
+                key={district.id}
+                position={district.coordinates as LatLngExpression}
+                icon={customIcon}
+                eventHandlers={{
+                  click: () => onDistrictClick(district),
+                }}
+              >
+                <Popup>
+                  <div className="p-2">
+                    <h3 className="font-bold text-lg text-secondary">{district.name}</h3>
+                    <p className="text-sm text-muted-foreground">{district.region} Region</p>
+                    <button
+                      onClick={() => onDistrictClick(district)}
+                      className="mt-2 text-primary text-sm font-medium hover:underline"
+                    >
+                      View Details →
+                    </button>
+                  </div>
+                </Popup>
+              </Marker>
+            ))}
       </MapContainer>
     </div>
   );
