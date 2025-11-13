@@ -4,7 +4,6 @@ import { District, SectorType } from "@/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface DistrictPanelProps {
   district: District | null;
@@ -87,7 +86,7 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
           </div>
 
           {/* Content */}
-          <ScrollArea className="flex-1 p-6">
+          <div className="flex-1 p-6 overflow-y-auto">
             <div className="space-y-6">
               {gainsToShow.map(([sector, items]) => {
                 const sectorKey = sector as SectorType;
@@ -152,7 +151,7 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
                 </Card>
               )}
             </div>
-          </ScrollArea>
+          </div>
         </div>
       </motion.div>
     </AnimatePresence>
