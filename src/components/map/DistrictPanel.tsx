@@ -88,52 +88,125 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
           {/* Content */}
           <div className="flex-1 p-6 overflow-y-auto">
             {/* Featured visual evidence (before → after) */}
-            {district.id === "hoima" && (
+            {(district.id === "hoima" || district.id === "kampala" || district.id === "mbarara") && (
               <div className="space-y-4 mb-8">
                 <h3 className="text-base font-semibold">Featured Visual Evidence</h3>
                 <p className="text-sm text-muted-foreground">Recent flagship projects with before/after comparison.</p>
                 <div className="grid grid-cols-1 gap-4">
-                  {/* Hoima City Stadium */}
-                  <article className="rounded-lg border border-border bg-card">
-                    <div className="p-4 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-2xl">🏟️</span>
-                        <h4 className="font-medium">Hoima City Stadium</h4>
-                      </div>
-                      <Badge variant="outline">Sports</Badge>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-4 pt-0">
-                      <figure className="relative rounded-md overflow-hidden">
-                        <img src={require("@/assets/achievements/hoima-stadium-before.jpg")} alt="Hoima City Stadium before construction" loading="lazy" className="w-full h-40 object-cover" />
-                        <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">Before</figcaption>
-                      </figure>
-                      <figure className="relative rounded-md overflow-hidden">
-                        <img src={require("@/assets/achievements/hoima-stadium-after.jpg")} alt="Hoima City Stadium after completion" loading="lazy" className="w-full h-40 object-cover" />
-                        <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">After</figcaption>
-                      </figure>
-                    </div>
-                  </article>
+                  {district.id === "hoima" && (
+                    <>
+                      {/* Hoima City Stadium */}
+                      <article className="rounded-lg border border-border bg-card">
+                        <div className="p-4 flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <span className="text-2xl">🏟️</span>
+                            <h4 className="font-medium">Hoima City Stadium</h4>
+                          </div>
+                          <Badge variant="outline">Sports</Badge>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-4 pt-0">
+                          <figure className="relative rounded-md overflow-hidden">
+                            <img src={require("@/assets/achievements/hoima-stadium-before.jpg")} alt="Hoima City Stadium before" loading="lazy" className="w-full h-40 object-cover" />
+                            <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">Before</figcaption>
+                          </figure>
+                          <figure className="relative rounded-md overflow-hidden">
+                            <img src={require("@/assets/achievements/hoima-stadium-after.jpg")} alt="Hoima City Stadium after" loading="lazy" className="w-full h-40 object-cover" />
+                            <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">After</figcaption>
+                          </figure>
+                        </div>
+                      </article>
+                      {/* Hoima International Airport */}
+                      <article className="rounded-lg border border-border bg-card">
+                        <div className="p-4 flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <span className="text-2xl">✈️</span>
+                            <h4 className="font-medium">Hoima International Airport</h4>
+                          </div>
+                          <Badge variant="outline">Infrastructure</Badge>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-4 pt-0">
+                          <figure className="relative rounded-md overflow-hidden">
+                            <img src={require("@/assets/achievements/hoima-airport-before.jpg")} alt="Hoima Airport before" loading="lazy" className="w-full h-40 object-cover" />
+                            <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">Before</figcaption>
+                          </figure>
+                          <figure className="relative rounded-md overflow-hidden">
+                            <img src={require("@/assets/achievements/hoima-airport-after.jpg")} alt="Hoima Airport operational" loading="lazy" className="w-full h-40 object-cover" />
+                            <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">After</figcaption>
+                          </figure>
+                        </div>
+                      </article>
+                    </>
+                  )}
 
-                  {/* Hoima International Airport */}
-                  <article className="rounded-lg border border-border bg-card">
-                    <div className="p-4 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-2xl">✈️</span>
-                        <h4 className="font-medium">Hoima International Airport</h4>
-                      </div>
-                      <Badge variant="outline">Infrastructure</Badge>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-4 pt-0">
-                      <figure className="relative rounded-md overflow-hidden">
-                        <img src={require("@/assets/achievements/hoima-airport-before.jpg")} alt="Hoima International Airport before completion" loading="lazy" className="w-full h-40 object-cover" />
-                        <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">Before</figcaption>
-                      </figure>
-                      <figure className="relative rounded-md overflow-hidden">
-                        <img src={require("@/assets/achievements/hoima-airport-after.jpg")} alt="Hoima International Airport operational" loading="lazy" className="w-full h-40 object-cover" />
-                        <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">After</figcaption>
-                      </figure>
-                    </div>
-                  </article>
+                  {district.id === "kampala" && (
+                    <>
+                      {/* Kampala Northern Bypass */}
+                      <article className="rounded-lg border border-border bg-card">
+                        <div className="p-4 flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <span className="text-2xl">🛣️</span>
+                            <h4 className="font-medium">Northern Bypass Upgrade</h4>
+                          </div>
+                          <Badge variant="outline">Transport</Badge>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-4 pt-0">
+                          <figure className="relative rounded-md overflow-hidden">
+                            <img src={require("@/assets/achievements/kampala-bypass-before.jpg")} alt="Northern Bypass before" loading="lazy" className="w-full h-40 object-cover" />
+                            <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">Before</figcaption>
+                          </figure>
+                          <figure className="relative rounded-md overflow-hidden">
+                            <img src={require("@/assets/achievements/kampala-bypass-after.jpg")} alt="Northern Bypass completed" loading="lazy" className="w-full h-40 object-cover" />
+                            <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">After</figcaption>
+                          </figure>
+                        </div>
+                      </article>
+                      {/* Kampala Entebbe Expressway */}
+                      <article className="rounded-lg border border-border bg-card">
+                        <div className="p-4 flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <span className="text-2xl">🛣️</span>
+                            <h4 className="font-medium">Kampala-Entebbe Expressway</h4>
+                          </div>
+                          <Badge variant="outline">Transport</Badge>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-4 pt-0">
+                          <figure className="relative rounded-md overflow-hidden">
+                            <img src={require("@/assets/achievements/kampala-expressway-before.jpg")} alt="Expressway before" loading="lazy" className="w-full h-40 object-cover" />
+                            <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">Before</figcaption>
+                          </figure>
+                          <figure className="relative rounded-md overflow-hidden">
+                            <img src={require("@/assets/achievements/kampala-expressway-after.jpg")} alt="Expressway operational" loading="lazy" className="w-full h-40 object-cover" />
+                            <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">After</figcaption>
+                          </figure>
+                        </div>
+                      </article>
+                    </>
+                  )}
+
+                  {district.id === "mbarara" && (
+                    <>
+                      {/* Mbarara Regional Referral Hospital */}
+                      <article className="rounded-lg border border-border bg-card">
+                        <div className="p-4 flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <span className="text-2xl">🏥</span>
+                            <h4 className="font-medium">Regional Referral Hospital Expansion</h4>
+                          </div>
+                          <Badge variant="outline">Health</Badge>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-4 pt-0">
+                          <figure className="relative rounded-md overflow-hidden">
+                            <img src={require("@/assets/achievements/mbarara-hospital-before.jpg")} alt="Hospital before expansion" loading="lazy" className="w-full h-40 object-cover" />
+                            <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">Before</figcaption>
+                          </figure>
+                          <figure className="relative rounded-md overflow-hidden">
+                            <img src={require("@/assets/achievements/mbarara-hospital-after.jpg")} alt="Hospital after expansion" loading="lazy" className="w-full h-40 object-cover" />
+                            <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">After</figcaption>
+                          </figure>
+                        </div>
+                      </article>
+                    </>
+                  )}
                 </div>
               </div>
             )}
