@@ -87,6 +87,57 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
 
           {/* Content */}
           <div className="flex-1 p-6 overflow-y-auto">
+            {/* Featured visual evidence (before → after) */}
+            {district.id === "hoima" && (
+              <div className="space-y-4 mb-8">
+                <h3 className="text-base font-semibold">Featured Visual Evidence</h3>
+                <p className="text-sm text-muted-foreground">Recent flagship projects with before/after comparison.</p>
+                <div className="grid grid-cols-1 gap-4">
+                  {/* Hoima City Stadium */}
+                  <article className="rounded-lg border border-border bg-card">
+                    <div className="p-4 flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="text-2xl">🏟️</span>
+                        <h4 className="font-medium">Hoima City Stadium</h4>
+                      </div>
+                      <Badge variant="outline">Sports</Badge>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-4 pt-0">
+                      <figure className="relative rounded-md overflow-hidden">
+                        <img src={require("@/assets/achievements/hoima-stadium-before.jpg")} alt="Hoima City Stadium before construction" loading="lazy" className="w-full h-40 object-cover" />
+                        <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">Before</figcaption>
+                      </figure>
+                      <figure className="relative rounded-md overflow-hidden">
+                        <img src={require("@/assets/achievements/hoima-stadium-after.jpg")} alt="Hoima City Stadium after completion" loading="lazy" className="w-full h-40 object-cover" />
+                        <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">After</figcaption>
+                      </figure>
+                    </div>
+                  </article>
+
+                  {/* Hoima International Airport */}
+                  <article className="rounded-lg border border-border bg-card">
+                    <div className="p-4 flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="text-2xl">✈️</span>
+                        <h4 className="font-medium">Hoima International Airport</h4>
+                      </div>
+                      <Badge variant="outline">Infrastructure</Badge>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-4 pt-0">
+                      <figure className="relative rounded-md overflow-hidden">
+                        <img src={require("@/assets/achievements/hoima-airport-before.jpg")} alt="Hoima International Airport before completion" loading="lazy" className="w-full h-40 object-cover" />
+                        <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">Before</figcaption>
+                      </figure>
+                      <figure className="relative rounded-md overflow-hidden">
+                        <img src={require("@/assets/achievements/hoima-airport-after.jpg")} alt="Hoima International Airport operational" loading="lazy" className="w-full h-40 object-cover" />
+                        <figcaption className="absolute bottom-0 left-0 right-0 bg-background/70 text-xs px-2 py-1">After</figcaption>
+                      </figure>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            )}
+
             <div className="space-y-6">
               {gainsToShow.map(([sector, items]) => {
                 const sectorKey = sector as SectorType;
@@ -98,9 +149,7 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
                       <CardTitle className="flex items-center gap-2 text-lg">
                         <span className="text-2xl">{sectorIcons[sectorKey]}</span>
                         <span className="capitalize">{sector}</span>
-                        <Badge className={`ml-auto ${sectorColors[sectorKey]}`}>
-                          {items.length}
-                        </Badge>
+                        <Badge className={`ml-auto ${sectorColors[sectorKey]}`}>{items.length}</Badge>
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
