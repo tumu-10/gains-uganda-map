@@ -4,6 +4,7 @@ import gainsData from "@/data/gains.json";
 import MapView from "@/components/map/MapView";
 import DistrictPanel from "@/components/map/DistrictPanel";
 import SectorFilter from "@/components/map/SectorFilter";
+import ErrorBoundary from "@/components/common/ErrorBoundary";
 
 const MapPage = () => {
   const [selectedDistrict, setSelectedDistrict] = useState<District | null>(null);
