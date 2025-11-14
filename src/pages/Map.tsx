@@ -21,40 +21,29 @@ const MapPage = () => {
   };
 
   return (
-    <div className="relative h-[calc(100vh-4rem)]">
-      {/* Filter Panel */}
-      <div className="absolute top-4 left-4 z-30 max-w-xs md:max-w-md">
-        <SectorFilter
-          selectedSector={selectedSector}
-          onSectorChange={setSelectedSector}
-        />
-      </div>
-
-      {/* Map */}
-      <MapView
-        districts={districts}
-        onDistrictClick={handleDistrictClick}
-        selectedDistrict={selectedDistrict}
-      />
-
-      {/* District Details Panel */}
-      <DistrictPanel
-        district={selectedDistrict}
-        onClose={handleClose}
-        selectedSector={selectedSector}
-      />
-
-      {/* Instructions Overlay */}
-      {!selectedDistrict && (
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
-          <div className="bg-secondary text-secondary-foreground px-6 py-3 rounded-full shadow-lg animate-bounce-subtle">
-            <p className="text-sm font-medium">
-              🗺️ Click on any marker to explore district achievements
-            </p>
-          </div>
+    <ErrorBoundary>
+      <div className="relative h-[calc(100vh-4rem)]">
+        {/* Filter Panel */}
+        <div className="absolute top-4 left-4 z-30 max-w-xs md:max-w-md">
+          <SectorFilter selectedSector={selectedSector} onSectorChange={setSelectedSector} />
         </div>
-      )}
-    </div>
+
+        {/* Map */}
+        <MapView districts={districts} onDistrictClick={handleDistrictClick} selectedDistrict={selectedDistrict} />
+
+        {/* District Details Panel */}
+        <DistrictPanel district={selectedDistrict} onClose={handleClose} selectedSector={selectedSector} />
+
+        {/* Instructions Overlay */}
+        {!selectedDistrict && (
+          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+            <div className="bg-secondary text-secondary-foreground px-6 py-3 rounded-full shadow-lg animate-bounce-subtle">
+              <p className="text-sm font-medium">🗺️ Click on any marker to explore district achievements</p>
+            </div>
+          </div>
+        )}
+      </div>
+    </ErrorBoundary>
   );
 };
 
