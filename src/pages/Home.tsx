@@ -26,41 +26,61 @@ const Home = () => {
   return (
     <div className="bg-background">
       {/* Hero Section */}
-      <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
+      <section className="relative h-[90vh] flex items-center justify-start overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${ugandaHero})` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-secondary/70 via-secondary/50 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-transparent" />
         </div>
 
-        <div className="relative z-10 container mx-auto px-4 text-center">
+        <div className="relative z-10 container mx-auto px-4 max-w-4xl">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
+            className="text-left"
           >
-            <h1 className="text-5xl md:text-7xl font-bold text-white mb-6">
-              Discover Uganda's <span className="text-gradient">Progress</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto">
-              Explore real evidence of development achievements across every district.
-              From roads to hospitals, schools to stadiums.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" variant="default" className="text-lg" asChild>
+            <motion.h1
+              className="text-6xl md:text-8xl font-black mb-6 leading-tight"
+              style={{ color: "#4A3C2B" }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
+            >
+              Uganda's <br />
+              Progress, <br />
+              <span className="text-gradient">Visualized</span>
+            </motion.h1>
+            <motion.p
+              className="text-lg md:text-xl mb-8 max-w-2xl leading-relaxed"
+              style={{ color: "#6B5A46" }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.6 }}
+            >
+              Discover the real evidence of Uganda's progress. Explore tangible achievements in
+              infrastructure, health, education, and more, district by district.
+            </motion.p>
+            <motion.div
+              className="flex flex-col sm:flex-row gap-4"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.6 }}
+            >
+              <Button size="lg" className="text-lg" asChild>
                 <Link to="/map">
                   <MapIcon className="w-5 h-5 mr-2" />
                   Explore the Map
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" className="text-lg bg-white/10 backdrop-blur-sm text-white border-white hover:bg-white hover:text-secondary" asChild>
+              <Button size="lg" variant="outline" className="text-lg" asChild>
                 <Link to="/about">
                   Learn More
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Link>
               </Button>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
 
@@ -70,8 +90,8 @@ const Home = () => {
           animate={{ y: [0, 10, 0] }}
           transition={{ repeat: Infinity, duration: 1.5 }}
         >
-          <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
-            <div className="w-1 h-3 bg-white/50 rounded-full mt-2" />
+          <div className="w-6 h-10 border-2 border-muted-foreground/50 rounded-full flex justify-center">
+            <div className="w-1 h-3 bg-muted-foreground/50 rounded-full mt-2" />
           </div>
         </motion.div>
       </section>
