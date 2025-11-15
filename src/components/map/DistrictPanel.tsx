@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, TrendingUp, MapPin } from "lucide-react";
+import { X, TrendingUp, MapPin, Eye } from "lucide-react";
 import { District, SectorType } from "@/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import AchievementDetailModal from "./AchievementDetailModal";
 
 // Import achievement images
 import hoimaStadiumBefore from "@/assets/achievements/hoima-stadium-before.jpg";
@@ -92,6 +94,8 @@ const districtAchievements: Record<string, Achievement[]> = {
 };
 
 const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps) => {
+  const [selectedAchievement, setSelectedAchievement] = useState<Achievement | null>(null);
+  
   if (!district) return null;
 
   const gainsToShow =
@@ -154,9 +158,19 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
                 <p className="text-sm text-muted-foreground">Recent flagship projects with before/after comparison.</p>
                 <div className="grid grid-cols-1 gap-4">
                   {achievements.map((achievement, index) => (
-                    <article key={index} className="rounded-lg border border-border bg-card">
+                    <article 
+                      key={index} 
+                      className="rounded-lg border border-border bg-card hover:border-primary transition-all cursor-pointer group"
+                      onClick={() => setSelectedAchievement(achievement)}
+                    >
                       <div className="p-4">
-                        <h4 className="font-medium mb-3">{achievement.name}</h4>
+                        <div className="flex items-start justify-between mb-3">
+                          <h4 className="font-medium group-hover:text-primary transition-colors">{achievement.name}</h4>
+                          <Button size="sm" variant="ghost" className="h-8 px-2 gap-1">
+                            <Eye className="w-4 h-4" />
+                            <span className="text-xs">View Details</span>
+                          </Button>
+                        </div>
                         <p className="text-sm text-muted-foreground mb-3">{achievement.description}</p>
                         <div className="grid grid-cols-2 gap-2">
                           <div>
@@ -164,7 +178,7 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
                             <img
                               src={achievement.before}
                               alt={`${achievement.name} before`}
-                              className="w-full h-32 object-cover rounded"
+                              className="w-full h-32 object-cover rounded group-hover:scale-105 transition-transform"
                             />
                           </div>
                           <div>
@@ -172,7 +186,7 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
                             <img
                               src={achievement.after}
                               alt={`${achievement.name} after`}
-                              className="w-full h-32 object-cover rounded"
+                              className="w-full h-32 object-cover rounded group-hover:scale-105 transition-transform"
                             />
                           </div>
                         </div>
@@ -247,6 +261,13 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
             </div>
           </div>
         </div>
+
+        {/* Achievement Detail Modal */}
+        <AchievementDetailModal 
+          achievement={selectedAchievement}
+          districtName={district.name}
+          onClose={() => setSelectedAchievement(null)}
+        />
       </motion.div>
     </AnimatePresence>
   );
