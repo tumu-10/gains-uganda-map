@@ -17,10 +17,11 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 10%;
 
-    /* Uganda Yellow - Primary Brand Color */
-    --primary: 48 98% 62%;
-    --primary-foreground: 0 0% 10%;
-    --primary-glow: 48 98% 75%;
+    /* Mustard Yellow - Primary Brand Color */
+    --primary: 45 93% 47%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 48 98% 62%;
+    --primary-dark: 42 88% 38%;
 
     /* Black - Secondary */
     --secondary: 0 0% 10%;
@@ -32,6 +33,7 @@ All colors MUST be HSL.
     /* Light Yellow Accent */
     --accent: 48 95% 92%;
     --accent-foreground: 0 0% 10%;
+    --accent-hover: 45 93% 85%;
 
     /* Red - Used sparingly */
     --destructive: 0 72% 51%;
@@ -79,9 +81,10 @@ All colors MUST be HSL.
     --popover: 0 0% 12%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 48 98% 62%;
-    --primary-foreground: 0 0% 10%;
-    --primary-glow: 48 98% 75%;
+    --primary: 45 93% 47%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 48 98% 62%;
+    --primary-dark: 42 88% 38%;
 
     --secondary: 0 0% 15%;
     --secondary-foreground: 0 0% 98%;
