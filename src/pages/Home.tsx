@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, TrendingUp, Users, Award, ArrowRight, Map as MapIcon } from "lucide-react";
-import ugandaHero from "@/assets/uganda-hero.jpg";
+import HeroSlideshow from "@/components/HeroSlideshow";
 
 const Home = () => {
   const stats = [
@@ -27,12 +27,7 @@ const Home = () => {
     <div className="bg-background">
       {/* Hero Section */}
       <section className="relative h-[90vh] flex items-center justify-start overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${ugandaHero})` }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-transparent" />
-        </div>
+        <HeroSlideshow />
 
         <div className="relative z-10 container mx-auto px-4 max-w-4xl">
           <motion.div
