@@ -6,10 +6,11 @@ import { ChevronLeft, ChevronRight, MapPin, Calendar, TrendingUp } from "lucide-
 import { motion, AnimatePresence } from "framer-motion";
 
 interface Achievement {
-  name: string;
-  before: string;
-  after: string;
+  title: string;
+  beforeImage: string;
+  afterImage: string;
   description: string;
+  futureVision?: string;
 }
 
 interface AchievementDetailModalProps {
@@ -47,7 +48,7 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-2xl">
             <MapPin className="w-6 h-6 text-primary" />
-            {achievement.name}
+            {achievement.title}
           </DialogTitle>
           <Badge variant="outline" className="w-fit mt-2">
             {districtName}
@@ -86,8 +87,8 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
                   <div className="space-y-4">
                     <div className="relative rounded-lg overflow-hidden border-2 border-muted">
                       <img
-                        src={achievement.before}
-                        alt={`${achievement.name} before development`}
+                        src={achievement.beforeImage}
+                        alt={`${achievement.title} before development`}
                         className="w-full h-[400px] object-cover"
                       />
                       <div className="absolute top-4 left-4">
@@ -99,7 +100,7 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
                     <div className="bg-muted p-6 rounded-lg">
                       <h4 className="font-semibold mb-2 text-lg">Initial State</h4>
                       <p className="text-muted-foreground">
-                        This shows the state of {achievement.name} before the government initiatives began. 
+                        This shows the state of {achievement.title} before the government initiatives began.
                         The transformation showcases the commitment to national development and infrastructure improvement.
                       </p>
                     </div>
@@ -110,8 +111,8 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
                   <div className="space-y-4">
                     <div className="relative rounded-lg overflow-hidden border-2 border-primary">
                       <img
-                        src={achievement.after}
-                        alt={`${achievement.name} after development`}
+                        src={achievement.afterImage}
+                        alt={`${achievement.title} after development`}
                         className="w-full h-[400px] object-cover"
                       />
                       <div className="absolute top-4 left-4">
@@ -145,8 +146,8 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
                   <div className="space-y-4">
                     <div className="relative rounded-lg overflow-hidden border-2 border-primary-glow">
                       <img
-                        src={achievement.after}
-                        alt={`${achievement.name} future vision`}
+                        src={achievement.afterImage}
+                        alt={`${achievement.title} future vision`}
                         className="w-full h-[400px] object-cover brightness-110"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />

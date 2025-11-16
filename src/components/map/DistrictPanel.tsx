@@ -48,47 +48,53 @@ const sectorColors: Record<SectorType, string> = {
 };
 
 interface Achievement {
-  name: string;
-  before: string;
-  after: string;
+  title: string;
+  beforeImage: string;
+  afterImage: string;
   description: string;
+  futureVision?: string;
 }
 
 const districtAchievements: Record<string, Achievement[]> = {
   hoima: [
     {
-      name: "Hoima City Stadium",
-      before: hoimaStadiumBefore,
-      after: hoimaStadiumAfter,
-      description: "Modern sports facility with world-class amenities"
+      title: "Hoima City Stadium",
+      beforeImage: hoimaStadiumBefore,
+      afterImage: hoimaStadiumAfter,
+      description: "Modern sports facility with world-class amenities",
+      futureVision: "Continued investment in infrastructure and community development"
     },
     {
-      name: "Hoima International Airport",
-      before: hoimaAirportBefore,
-      after: hoimaAirportAfter,
-      description: "New international airport serving the oil region"
+      title: "Hoima International Airport",
+      beforeImage: hoimaAirportBefore,
+      afterImage: hoimaAirportAfter,
+      description: "New international airport serving the oil region",
+      futureVision: "Continued investment in infrastructure and community development"
     }
   ],
   kampala: [
     {
-      name: "Kampala Northern Bypass",
-      before: kampalaBypassBefore,
-      after: kampalaBypassAfter,
-      description: "50km highway reducing traffic congestion significantly"
+      title: "Kampala Northern Bypass",
+      beforeImage: kampalaBypassBefore,
+      afterImage: kampalaBypassAfter,
+      description: "50km highway reducing traffic congestion significantly",
+      futureVision: "Continued investment in infrastructure and community development"
     },
     {
-      name: "Kampala-Entebbe Expressway",
-      before: kampalaExpresswayBefore,
-      after: kampalaExpresswayAfter,
-      description: "Modern toll expressway connecting capital to airport"
+      title: "Kampala-Entebbe Expressway",
+      beforeImage: kampalaExpresswayBefore,
+      afterImage: kampalaExpresswayAfter,
+      description: "Modern toll expressway connecting capital to airport",
+      futureVision: "Continued investment in infrastructure and community development"
     }
   ],
   mbarara: [
     {
-      name: "Mbarara Regional Referral Hospital",
-      before: mbaraHospitalBefore,
-      after: mbaraHospitalAfter,
-      description: "Expanded healthcare facility serving Western Uganda"
+      title: "Mbarara Regional Referral Hospital",
+      beforeImage: mbaraHospitalBefore,
+      afterImage: mbaraHospitalAfter,
+      description: "Expanded healthcare facility serving Western Uganda",
+      futureVision: "Continued investment in infrastructure and community development"
     }
   ]
 };
@@ -165,7 +171,7 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
                     >
                       <div className="p-4">
                         <div className="flex items-start justify-between mb-3">
-                          <h4 className="font-medium group-hover:text-primary transition-colors">{achievement.name}</h4>
+                          <h4 className="font-medium group-hover:text-primary transition-colors">{achievement.title}</h4>
                           <Button size="sm" variant="ghost" className="h-8 px-2 gap-1">
                             <Eye className="w-4 h-4" />
                             <span className="text-xs">View Details</span>
@@ -176,16 +182,16 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
                           <div>
                             <p className="text-xs text-muted-foreground mb-1">Before</p>
                             <img
-                              src={achievement.before}
-                              alt={`${achievement.name} before`}
+                              src={achievement.beforeImage}
+                              alt={`${achievement.title} before`}
                               className="w-full h-32 object-cover rounded group-hover:scale-105 transition-transform"
                             />
                           </div>
                           <div>
                             <p className="text-xs text-muted-foreground mb-1">After</p>
                             <img
-                              src={achievement.after}
-                              alt={`${achievement.name} after`}
+                              src={achievement.afterImage}
+                              alt={`${achievement.title} after`}
                               className="w-full h-32 object-cover rounded group-hover:scale-105 transition-transform"
                             />
                           </div>

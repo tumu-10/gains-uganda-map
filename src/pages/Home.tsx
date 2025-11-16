@@ -39,20 +39,43 @@ const Home = () => {
             <motion.h1
               className="text-6xl md:text-8xl font-black mb-6 leading-tight"
               style={{ color: "#4A3C2B" }}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
+              transition={{ delay: 0.2, duration: 0.8, type: "spring", stiffness: 50 }}
             >
-              Uganda's <br />
-              Progress, <br />
-              <span className="text-gradient">Visualized</span>
+              <motion.span
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3, duration: 0.6 }}
+              >
+                Uganda's
+              </motion.span>
+              {" "}
+              <br />
+              <motion.span
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.5, duration: 0.6 }}
+              >
+                Progress,
+              </motion.span>
+              {" "}
+              <br />
+              <motion.span
+                className="text-gradient inline-block"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.7, duration: 0.8, type: "spring", stiffness: 100 }}
+              >
+                Visualized
+              </motion.span>
             </motion.h1>
             <motion.p
               className="text-lg md:text-xl mb-8 max-w-2xl leading-relaxed"
               style={{ color: "#6B5A46" }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
+              transition={{ delay: 0.9, duration: 0.6 }}
             >
               Discover the real evidence of Uganda's progress. Explore tangible achievements in
               infrastructure, health, education, and more, district by district.
@@ -61,20 +84,30 @@ const Home = () => {
               className="flex flex-col sm:flex-row gap-4"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
+              transition={{ delay: 1.1, duration: 0.6 }}
             >
-              <Button size="lg" className="text-lg" asChild>
-                <Link to="/map">
-                  <MapIcon className="w-5 h-5 mr-2" />
-                  Explore the Map
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" className="text-lg" asChild>
-                <Link to="/about">
-                  Learn More
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Link>
-              </Button>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Button size="lg" className="text-lg" asChild>
+                  <Link to="/map">
+                    <MapIcon className="w-5 h-5 mr-2" />
+                    Explore the Map
+                  </Link>
+                </Button>
+              </motion.div>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Button size="lg" variant="outline" className="text-lg" asChild>
+                  <Link to="/about">
+                    Learn More
+                    <ArrowRight className="w-5 h-5 ml-2" />
+                  </Link>
+                </Button>
+              </motion.div>
             </motion.div>
           </motion.div>
         </div>
