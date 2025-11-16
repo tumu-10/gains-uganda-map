@@ -133,40 +133,41 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.9 }}
         transition={{ type: "spring", damping: 25, stiffness: 200 }}
-        className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[95vw] md:w-[600px] max-h-[85vh] bg-background border border-border shadow-2xl rounded-xl z-50 overflow-hidden"
+        className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none p-4 overflow-hidden"
       >
+        <div className="w-full sm:w-[90vw] md:w-[85vw] lg:w-[600px] max-h-[95vh] bg-background border border-border shadow-2xl rounded-xl overflow-hidden flex flex-col pointer-events-auto" onClick={(e) => e.stopPropagation()}>
         <div className="h-full flex flex-col">
           {/* Header */}
-          <div className="bg-primary p-6 text-secondary">
-            <div className="flex items-start justify-between mb-4">
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-2">
-                  <MapPin className="w-5 h-5" />
-                  <Badge variant="outline" className="bg-white/20 text-secondary border-white/30">
+          <div className="bg-primary p-4 sm:p-6 text-secondary">
+            <div className="flex items-start justify-between mb-4 gap-4">
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 mb-2 flex-wrap">
+                  <MapPin className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
+                  <Badge variant="outline" className="bg-white/20 text-secondary border-white/30 text-xs sm:text-sm">
                     {district.region} Region
                   </Badge>
                 </div>
-                <h2 className="text-3xl font-bold">{district.name}</h2>
+                <h2 className="text-2xl sm:text-3xl font-bold line-clamp-2">{district.name}</h2>
               </div>
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={onClose}
-                className="text-secondary hover:bg-white/20"
+                className="text-secondary hover:bg-white/20 flex-shrink-0 h-8 w-8 sm:h-10 sm:w-10"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4 sm:w-5 sm:h-5" />
               </Button>
             </div>
-            <div className="flex items-center gap-4 text-sm">
+            <div className="flex items-center gap-4 text-xs sm:text-sm">
               <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4" />
+                <TrendingUp className="w-3 h-3 sm:w-4 sm:h-4" />
                 <span>{totalGains} Total Achievements</span>
               </div>
             </div>
           </div>
 
           {/* Content */}
-          <div className="flex-1 p-6 overflow-y-auto">
+          <div className="flex-1 p-4 sm:p-6 overflow-y-scroll min-h-0 scrollbar-thin scrollbar-thumb-primary scrollbar-track-transparent">
             {/* Featured visual evidence (before → after) */}
             {achievements.length > 0 && (
               <div className="space-y-4 mb-8">
@@ -276,6 +277,7 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
               )}
             </div>
           </div>
+        </div>
         </div>
       </motion.div>
 

@@ -92,6 +92,6 @@ export default function MapInner({ districts, onDistrictClick }: MapInnerProps) 
     });
   }, [districts, onDistrictClick]);
 
-  return <div ref={mapContainerRef} className="h-full w-full rounded-lg overflow-hidden shadow-lg" />;
+  return <div ref={mapContainerRef} className="h-full w-full rounded-lg overflow-hidden shadow-lg" style={{ zIndex: 1 }} />;
 }
 

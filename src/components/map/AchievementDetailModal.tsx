@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, MapPin, Calendar, TrendingUp } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, Calendar, TrendingUp, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface Achievement {
@@ -43,37 +42,67 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
   };
 
   return (
-    <Dialog open={!!achievement} onOpenChange={() => onClose()}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-2xl">
-            <MapPin className="w-6 h-6 text-primary" />
-            {achievement.title}
-          </DialogTitle>
-          <Badge variant="outline" className="w-fit mt-2">
-            {districtName}
-          </Badge>
-        </DialogHeader>
+    <AnimatePresence>
+      {/* Backdrop */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+        className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50"
+      />
 
-        <div className="space-y-6">
+      {/* Modal */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.9 }}
+        transition={{ type: "spring", damping: 25, stiffness: 200 }}
+        className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[95vw] sm:w-[90vw] md:w-[85vw] lg:w-[800px] max-h-[90vh] sm:max-h-[85vh] bg-background border border-border shadow-2xl rounded-xl z-51 overflow-hidden flex flex-col"
+      >
+        {/* Header */}
+        <div className="bg-primary p-4 sm:p-6 text-secondary flex items-start justify-between gap-4">
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
+              <MapPin className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
+              <Badge variant="outline" className="bg-white/20 text-secondary border-white/30 text-xs sm:text-sm">
+                {districtName}
+              </Badge>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold line-clamp-2">{achievement.title}</h2>
+          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={onClose}
+            className="text-secondary hover:bg-white/20 flex-shrink-0"
+          >
+            <X className="w-4 h-4 sm:w-5 sm:h-5" />
+          </Button>
+        </div>
+
+        {/* Content */}
+        <div className="flex-1 p-4 sm:p-6 overflow-y-auto">
+          <div className="space-y-6">
           {/* Navigation Tabs */}
-          <div className="flex items-center justify-center gap-2 border-b pb-4">
+          <div className="flex items-center justify-center gap-2 border-b pb-4 overflow-x-auto">
             {views.map(({ key, label, icon: Icon }) => (
               <Button
                 key={key}
                 variant={currentView === key ? "default" : "outline"}
                 size="sm"
                 onClick={() => setCurrentView(key as any)}
-                className="gap-2"
+                className="gap-1 sm:gap-2 text-xs sm:text-sm whitespace-nowrap"
               >
-                <Icon className="w-4 h-4" />
-                {label}
+                <Icon className="w-3 h-3 sm:w-4 sm:h-4" />
+                <span className="hidden sm:inline">{label}</span>
+                <span className="sm:hidden">{label.split(" ")[0]}</span>
               </Button>
             ))}
           </div>
 
           {/* Content with Animation */}
-          <div className="relative min-h-[400px]">
+          <div className="relative min-h-[300px] sm:min-h-[400px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentView}
@@ -89,7 +118,7 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
                       <img
                         src={achievement.beforeImage}
                         alt={`${achievement.title} before development`}
-                        className="w-full h-[400px] object-cover"
+                        className="w-full h-[250px] sm:h-[400px] object-cover"
                       />
                       <div className="absolute top-4 left-4">
                         <Badge className="bg-secondary text-secondary-foreground">
@@ -97,9 +126,9 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
                         </Badge>
                       </div>
                     </div>
-                    <div className="bg-muted p-6 rounded-lg">
-                      <h4 className="font-semibold mb-2 text-lg">Initial State</h4>
-                      <p className="text-muted-foreground">
+                    <div className="bg-muted p-4 sm:p-6 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-base sm:text-lg">Initial State</h4>
+                      <p className="text-muted-foreground text-sm sm:text-base">
                         This shows the state of {achievement.title} before the government initiatives began.
                         The transformation showcases the commitment to national development and infrastructure improvement.
                       </p>
@@ -113,7 +142,7 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
                       <img
                         src={achievement.afterImage}
                         alt={`${achievement.title} after development`}
-                        className="w-full h-[400px] object-cover"
+                        className="w-full h-[250px] sm:h-[400px] object-cover"
                       />
                       <div className="absolute top-4 left-4">
                         <Badge className="bg-primary text-primary-foreground">
@@ -121,10 +150,10 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
                         </Badge>
                       </div>
                     </div>
-                    <div className="bg-accent p-6 rounded-lg">
-                      <h4 className="font-semibold mb-2 text-lg">Transformation Achieved</h4>
-                      <p className="text-foreground mb-3">{achievement.description}</p>
-                      <ul className="space-y-2 text-sm text-muted-foreground">
+                    <div className="bg-accent p-4 sm:p-6 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-base sm:text-lg">Transformation Achieved</h4>
+                      <p className="text-foreground mb-3 text-sm sm:text-base">{achievement.description}</p>
+                      <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
                         <li className="flex items-start gap-2">
                           <span className="text-primary mt-1">✓</span>
                           <span>World-class infrastructure and facilities</span>
@@ -148,18 +177,18 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
                       <img
                         src={achievement.afterImage}
                         alt={`${achievement.title} future vision`}
-                        className="w-full h-[400px] object-cover brightness-110"
+                        className="w-full h-[250px] sm:h-[400px] object-cover brightness-110"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
                       <div className="absolute top-4 left-4">
-                        <Badge className="bg-primary-glow text-secondary">
+                        <Badge className="bg-primary-glow text-secondary text-xs sm:text-sm">
                           Future Vision 2026-2031
                         </Badge>
                       </div>
                     </div>
-                    <div className="bg-primary/10 border border-primary/20 p-6 rounded-lg">
-                      <h4 className="font-semibold mb-3 text-lg">Continued Development Plans</h4>
-                      <ul className="space-y-3">
+                    <div className="bg-primary/10 border border-primary/20 p-4 sm:p-6 rounded-lg">
+                      <h4 className="font-semibold mb-3 text-base sm:text-lg">Continued Development Plans</h4>
+                      <ul className="space-y-3 text-xs sm:text-sm">
                         <li className="flex items-start gap-2">
                           <span className="text-primary mt-1">→</span>
                           <span className="text-foreground">Expansion and modernization of existing facilities</span>
@@ -184,41 +213,42 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
             </AnimatePresence>
 
             {/* Navigation Arrows */}
-            <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 flex justify-between px-4 pointer-events-none">
+            <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 flex justify-between px-2 sm:px-4 pointer-events-none">
               <Button
                 variant="outline"
                 size="icon"
                 onClick={prevView}
-                className="pointer-events-auto bg-background/95 hover:bg-accent"
+                className="pointer-events-auto bg-background/95 hover:bg-accent h-8 w-8 sm:h-10 sm:w-10"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
               </Button>
               <Button
                 variant="outline"
                 size="icon"
                 onClick={nextView}
-                className="pointer-events-auto bg-background/95 hover:bg-accent"
+                className="pointer-events-auto bg-background/95 hover:bg-accent h-8 w-8 sm:h-10 sm:w-10"
               >
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </Button>
             </div>
           </div>
 
           {/* Progress Indicator */}
-          <div className="flex items-center justify-center gap-2">
+          <div className="flex items-center justify-center gap-2 px-4">
             {views.map(({ key }) => (
               <button
                 key={key}
                 onClick={() => setCurrentView(key as any)}
-                className={`w-2 h-2 rounded-full transition-all ${
-                  currentView === key ? "w-8 bg-primary" : "bg-muted"
+                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full transition-all ${
+                  currentView === key ? "w-6 sm:w-8 bg-primary" : "bg-muted"
                 }`}
               />
             ))}
           </div>
         </div>
-      </DialogContent>
-    </Dialog>
+        </div>
+      </motion.div>
+    </AnimatePresence>
   );
 };
 

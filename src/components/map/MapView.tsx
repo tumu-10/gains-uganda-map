@@ -20,7 +20,7 @@ const MapView = ({ districts, onDistrictClick }: MapViewProps) => {
   if (!mounted) return <div className="h-full w-full rounded-lg overflow-hidden shadow-lg" />;
 
   return (
-    <div className="h-full w-full rounded-lg overflow-hidden shadow-lg">
+    <div className="h-full w-full rounded-lg overflow-hidden shadow-lg relative z-10">
       <Suspense fallback={<div className="h-full w-full rounded-lg overflow-hidden shadow-lg" />}> 
         <MapInner districts={districts} onDistrictClick={onDistrictClick} />
       </Suspense>
