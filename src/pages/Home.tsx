@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -6,6 +7,15 @@ import { MapPin, TrendingUp, Users, Award, ArrowRight, Map as MapIcon } from "lu
 import HeroSlideshow from "@/components/HeroSlideshow";
 
 const Home = () => {
+  const [currentText, setCurrentText] = useState(0);
+  const heroTexts = ["Visualized", "Protecting the Gains"];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentText((prev) => (prev + 1) % heroTexts.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
   const stats = [
     { icon: MapPin, label: "Districts", value: "10+", color: "text-primary" },
     { icon: TrendingUp, label: "Projects", value: "500+", color: "text-primary" },
@@ -61,14 +71,18 @@ const Home = () => {
               </motion.span>
               {" "}
               <br />
-              <motion.span
-                className="text-gradient inline-block"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.7, duration: 0.8, type: "spring", stiffness: 100 }}
-              >
-                Visualized
-              </motion.span>
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={currentText}
+                  className="text-gradient inline-block"
+                  initial={{ opacity: 0, x: -50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 50 }}
+                  transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
+                >
+                  {heroTexts[currentText]}
+                </motion.span>
+              </AnimatePresence>
             </motion.h1>
             <motion.p
               className="text-lg md:text-xl mb-8 max-w-2xl leading-relaxed"

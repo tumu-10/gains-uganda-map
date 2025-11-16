@@ -118,12 +118,22 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
 
   return (
     <AnimatePresence>
+      {/* Backdrop */}
       <motion.div
-        initial={{ x: "100%" }}
-        animate={{ x: 0 }}
-        exit={{ x: "100%" }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+        className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
+      />
+      
+      {/* Panel */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.9 }}
         transition={{ type: "spring", damping: 25, stiffness: 200 }}
-        className="fixed top-16 right-0 h-[calc(100vh-4rem)] w-full md:w-[450px] bg-background border-l border-border shadow-2xl z-40 overflow-hidden"
+        className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[95vw] md:w-[600px] max-h-[85vh] bg-background border border-border shadow-2xl rounded-xl z-50 overflow-hidden"
       >
         <div className="h-full flex flex-col">
           {/* Header */}
@@ -267,14 +277,14 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
             </div>
           </div>
         </div>
-
-        {/* Achievement Detail Modal */}
-        <AchievementDetailModal 
-          achievement={selectedAchievement}
-          districtName={district.name}
-          onClose={() => setSelectedAchievement(null)}
-        />
       </motion.div>
+
+      {/* Achievement Detail Modal */}
+      <AchievementDetailModal 
+        achievement={selectedAchievement}
+        districtName={district.name}
+        onClose={() => setSelectedAchievement(null)}
+      />
     </AnimatePresence>
   );
 };
