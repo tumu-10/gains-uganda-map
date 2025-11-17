@@ -38,6 +38,8 @@ interface Achievement {
   location: string;
   category: string;
   year: string;
+  details?: string;
+  impact?: string;
 }
 
 const achievements: Achievement[] = [
@@ -48,7 +50,9 @@ const achievements: Achievement[] = [
     description: "Modern international airport serving the Albertine region, boosting trade and tourism with state-of-the-art facilities.",
     location: "Hoima District",
     category: "transport",
-    year: "2023"
+    year: "2023",
+    details: "Kabalega International Airport, located in Hoima, is a transformative project supporting Uganda's oil and gas industry in the Albertine region. The $129 million facility features a 3.5km runway capable of handling large aircraft, modern terminal buildings, and cargo facilities. The airport is expected to serve over 800,000 passengers annually and create thousands of jobs in the region.",
+    impact: "Enhanced regional connectivity, tourism boost, support for oil industry operations, created 2,000+ jobs during construction"
   },
   {
     title: "Hoima Stadium Complex",
@@ -57,7 +61,9 @@ const achievements: Achievement[] = [
     description: "World-class sports facility with 30,000 seating capacity, hosting regional and international sporting events.",
     location: "Hoima City",
     category: "sports",
-    year: "2024"
+    year: "2024",
+    details: "Built by Turkish construction firm SUMMA at a cost of $129 million, Hoima City Stadium is a state-of-the-art facility completed ahead of schedule for the 2027 Africa Cup of Nations. The complex includes a 20,000-seat main stadium, indoor arena (2,000 capacity), basketball and netball courts, modern changing rooms, VIP lounges, and training facilities.",
+    impact: "Ready for 2027 AFCON, community sports development hub, youth training programs, international standard facilities"
   },
   {
     title: "Mulago National Referral Hospital",
@@ -66,7 +72,9 @@ const achievements: Achievement[] = [
     description: "Expanded and modernized hospital with advanced medical equipment, offering specialized healthcare services.",
     location: "Kampala",
     category: "health",
-    year: "2022"
+    year: "2022",
+    details: "The $22 million Mulago Specialized Hospital complex is an 8-floor facility spanning 26,000 m². It features 450 beds, 11 operating rooms, intensive care units (40 beds), incubators (50 beds), tumor treatment center (80 beds), high-risk maternity ward (170 beds), modern laboratories, blood bank, and specialized departments including microscopic injection surgery, radiation therapy, and physiotherapy.",
+    impact: "Serves over 2 million patients annually, specialized cancer treatment, advanced maternity care, regional medical hub"
   },
   {
     title: "Namboole Stadium Renovation",
@@ -84,7 +92,9 @@ const achievements: Achievement[] = [
     description: "New bridge and expanded highway network connecting eastern Uganda, reducing travel time and boosting trade.",
     location: "Jinja City",
     category: "transport",
-    year: "2023"
+    year: "2023",
+    details: "The Source of the Nile Bridge, funded by Japan through JICA, is Africa's fifth-largest bridge. This 525-meter cable-stayed bridge features stunning white pylons and LED lighting that illuminates the night sky. The bridge replaces the aging Nalubaale Bridge built in 1954, providing safer passage across the Victoria Nile and connecting Uganda's eastern region to the rest of the country.",
+    impact: "Reduced travel time by 40%, enhanced safety, iconic tourist attraction, strengthened East African trade routes"
   },
   {
     title: "Kampala-Entebbe Expressway",
@@ -93,7 +103,9 @@ const achievements: Achievement[] = [
     description: "Four-lane toll expressway connecting Kampala to Entebbe International Airport, reducing journey time to 45 minutes.",
     location: "Kampala-Entebbe",
     category: "transport",
-    year: "2018"
+    year: "2018",
+    details: "Uganda's first toll road, the 51.4km Kampala-Entebbe Expressway is a modern four-lane highway with multiple interchanges and toll plazas. Operated by Egis Road Operations, the expressway features 24/7 security, emergency services, modern lighting, and electronic toll collection. The road has generated over UGX 119.8 billion in toll revenues since opening.",
+    impact: "Journey time reduced from 2+ hours to 45 minutes, reduced fuel costs, enhanced safety, economic catalyst for development"
   },
   {
     title: "Kampala Northern Bypass",
@@ -102,7 +114,9 @@ const achievements: Achievement[] = [
     description: "51km bypass easing traffic congestion in Kampala, connecting major highways and industrial zones.",
     location: "Kampala Metropolitan",
     category: "transport",
-    year: "2021"
+    year: "2021",
+    details: "The 22.53km Kampala Northern Bypass is a dual carriageway that forms a semicircle across Kampala's northern suburbs. Built by Portuguese firm Mota Engil with EU and Government of Uganda funding, the bypass connects major highways from Busega to Namboole-Bweyogerere, featuring modern interchanges, lighting, and drainage systems.",
+    impact: "Decongested Kampala city center by 40%, reduced vehicle operating costs, improved air quality, faster cargo transit"
   },
   {
     title: "Mbarara Regional Referral Hospital",
@@ -111,7 +125,9 @@ const achievements: Achievement[] = [
     description: "Expanded regional hospital with specialized units serving western Uganda with modern healthcare facilities.",
     location: "Mbarara City",
     category: "health",
-    year: "2022"
+    year: "2022",
+    details: "Mbarara Regional Referral Hospital has undergone major expansion with World Bank support, including a new 100-bed neonatal intensive care facility (UGX 7.12 billion) and a modern call and dispatch center (UGX 2.8 billion). The hospital now performs over 500 neurosurgeries annually, up from 200, with advanced CT scans, MRI, and image-guided surgical systems.",
+    impact: "Serves entire Ankole sub-region, reduced perinatal deaths, emergency ambulance dispatch center, 500+ complex surgeries annually"
   }
 ];
 
@@ -294,7 +310,9 @@ const Achievements = () => {
             beforeImage: selectedAchievement.beforeImages[0],
             afterImage: selectedAchievement.afterImages[0],
             description: selectedAchievement.description,
-            images: [...selectedAchievement.beforeImages, ...selectedAchievement.afterImages]
+            images: [...selectedAchievement.beforeImages, ...selectedAchievement.afterImages],
+            details: selectedAchievement.details,
+            impact: selectedAchievement.impact
           }}
           districtName={selectedAchievement.location}
           onClose={() => setSelectedAchievement(null)}
