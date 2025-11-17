@@ -11,6 +11,8 @@ interface Achievement {
   description: string;
   futureVision?: string;
   images?: string[]; // Array of all images for slideshow
+  details?: string;
+  impact?: string;
 }
 
 interface AchievementDetailModalProps {
@@ -198,10 +200,27 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
                         </Badge>
                       </div>
                     </div>
-                    <div className="bg-accent p-4 sm:p-6 rounded-lg">
-                      <h4 className="font-semibold mb-2 text-base sm:text-lg">Transformation Achieved</h4>
-                      <p className="text-foreground mb-3 text-sm sm:text-base">{achievement.description}</p>
-                      <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
+                    <div className="bg-accent p-4 sm:p-6 rounded-lg space-y-4">
+                      <div>
+                        <h4 className="font-semibold mb-2 text-base sm:text-lg">Transformation Achieved</h4>
+                        <p className="text-foreground text-sm sm:text-base leading-relaxed">{achievement.description}</p>
+                      </div>
+                      
+                      {achievement.details && (
+                        <div className="pt-3 border-t border-border/50">
+                          <h4 className="font-semibold text-sm mb-2">Project Details</h4>
+                          <p className="text-sm text-muted-foreground leading-relaxed">{achievement.details}</p>
+                        </div>
+                      )}
+                      
+                      {achievement.impact && (
+                        <div className="pt-3 border-t border-border/50">
+                          <h4 className="font-semibold text-sm mb-2">Impact & Benefits</h4>
+                          <p className="text-sm text-muted-foreground leading-relaxed">{achievement.impact}</p>
+                        </div>
+                      )}
+                      
+                      <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground pt-3 border-t border-border/50">
                         <li className="flex items-start gap-2">
                           <span className="text-primary mt-1">✓</span>
                           <span>World-class infrastructure and facilities</span>
