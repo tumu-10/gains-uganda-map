@@ -29,7 +29,12 @@ const MapPage = () => {
         </div>
 
         {/* Map */}
-        <MapView districts={districts} onDistrictClick={handleDistrictClick} selectedDistrict={selectedDistrict} />
+        <MapView 
+          districts={districts} 
+          onDistrictClick={handleDistrictClick} 
+          selectedDistrict={selectedDistrict}
+          selectedSector={selectedSector}
+        />
 
         {/* District Details Panel */}
         <DistrictPanel district={selectedDistrict} onClose={handleClose} selectedSector={selectedSector} />
