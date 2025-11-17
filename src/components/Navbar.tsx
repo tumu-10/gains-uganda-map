@@ -10,6 +10,7 @@ const Navbar = () => {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Map", path: "/map" },
+    { name: "Achievements", path: "/achievements" },
     { name: "About", path: "/about" },
     { name: "Feedback", path: "/feedback" },
   ];

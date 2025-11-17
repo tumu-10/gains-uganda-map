@@ -10,6 +10,7 @@ interface Achievement {
   afterImage: string;
   description: string;
   futureVision?: string;
+  images?: string[]; // Array of all images for slideshow
 }
 
 interface AchievementDetailModalProps {
@@ -20,8 +21,12 @@ interface AchievementDetailModalProps {
 
 const AchievementDetailModal = ({ achievement, districtName, onClose }: AchievementDetailModalProps) => {
   const [currentView, setCurrentView] = useState<"before" | "after" | "future">("before");
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   if (!achievement) return null;
+
+  const hasMultipleImages = achievement.images && achievement.images.length > 0;
+  const displayImages = hasMultipleImages ? achievement.images! : [achievement.beforeImage, achievement.afterImage];
 
   const views = [
     { key: "before", label: "Before", icon: Calendar },
@@ -39,6 +44,14 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
   const prevView = () => {
     const prevIndex = (currentIndex - 1 + views.length) % views.length;
     setCurrentView(views[prevIndex].key as any);
+  };
+
+  const nextImage = () => {
+    setCurrentImageIndex((prev) => (prev + 1) % displayImages.length);
+  };
+
+  const prevImage = () => {
+    setCurrentImageIndex((prev) => (prev - 1 + displayImages.length) % displayImages.length);
   };
 
   return (
@@ -115,16 +128,51 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
                 {currentView === "before" && (
                   <div className="space-y-4">
                     <div className="relative rounded-lg overflow-hidden border-2 border-muted">
-                      <img
-                        src={achievement.beforeImage}
-                        alt={`${achievement.title} before development`}
-                        className="w-full h-[250px] sm:h-[400px] object-cover"
-                      />
-                      <div className="absolute top-4 left-4">
-                        <Badge className="bg-secondary text-secondary-foreground">
-                          Before Development
-                        </Badge>
-                      </div>
+                      {hasMultipleImages ? (
+                        <>
+                          <img
+                            src={displayImages[currentImageIndex]}
+                            alt={`${achievement.title} view ${currentImageIndex + 1}`}
+                            className="w-full h-[250px] sm:h-[400px] object-cover"
+                          />
+                          <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+                            <Badge className="bg-secondary text-secondary-foreground">
+                              Image {currentImageIndex + 1} of {displayImages.length}
+                            </Badge>
+                            <div className="flex gap-2">
+                              <Button
+                                size="sm"
+                                variant="secondary"
+                                onClick={prevImage}
+                                className="h-8 w-8 p-0"
+                              >
+                                ←
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="secondary"
+                                onClick={nextImage}
+                                className="h-8 w-8 p-0"
+                              >
+                                →
+                              </Button>
+                            </div>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <img
+                            src={achievement.beforeImage}
+                            alt={`${achievement.title} before development`}
+                            className="w-full h-[250px] sm:h-[400px] object-cover"
+                          />
+                          <div className="absolute top-4 left-4">
+                            <Badge className="bg-secondary text-secondary-foreground">
+                              Before Development
+                            </Badge>
+                          </div>
+                        </>
+                      )}
                     </div>
                     <div className="bg-muted p-4 sm:p-6 rounded-lg">
                       <h4 className="font-semibold mb-2 text-base sm:text-lg">Initial State</h4>
