@@ -22,7 +22,7 @@ const MapPage = () => {
 
   return (
     <ErrorBoundary>
-      <div className="relative h-[calc(100vh-4rem)]">
+      <div className="relative h-[calc(100dvh-4rem)]">
         {/* Filter Panel */}
         <div className="absolute top-4 left-4 z-30 max-w-xs md:max-w-md">
           <SectorFilter selectedSector={selectedSector} onSectorChange={setSelectedSector} />

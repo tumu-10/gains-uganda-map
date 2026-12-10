@@ -1,113 +1,29 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, MapPin } from "lucide-react";
+import { Menu, X, ArrowUpRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const navLinks = [{ name: "Home", path: "/" }, { name: "The Map", path: "/map" }, { name: "Achievements", path: "/achievements" }, { name: "About", path: "/about" }, { name: "Feedback", path: "/feedback" }];
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
   const location = useLocation();
-
-  const navLinks = [
-    { name: "Home", path: "/" },
-    { name: "Map", path: "/map" },
-    { name: "Achievements", path: "/achievements" },
-    { name: "About", path: "/about" },
-    { name: "Feedback", path: "/feedback" },
-  ];
-
-  const isActive = (path: string) => location.pathname === path;
-
-  return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/98 backdrop-blur-md border-b border-primary/20 shadow-lg">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="relative">
-              <div className="absolute inset-0 bg-primary-glow/30 rounded-lg blur-md group-hover:blur-lg transition-all" />
-              <div className="relative w-10 h-10 bg-gradient-to-br from-primary to-primary-dark rounded-lg flex items-center justify-center shadow-lg">
-                <MapPin className="w-6 h-6 text-primary-foreground" />
-              </div>
-            </div>
-            <div className="hidden sm:block">
-              <h1 className="text-xl font-bold bg-gradient-to-r from-primary to-primary-dark bg-clip-text text-transparent">
-                Protecting the Gains
-              </h1>
-              <p className="text-xs text-muted-foreground">Uganda's Progress Visualized</p>
-            </div>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`px-4 py-2 text-sm font-medium rounded-lg transition-all ${
-                  isActive(link.path)
-                    ? "bg-primary text-primary-foreground shadow-md"
-                    : "text-foreground hover:bg-accent hover:text-primary"
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
-            <Button 
-              variant="default" 
-              size="sm" 
-              asChild
-              className="ml-2 bg-gradient-to-r from-primary to-primary-dark hover:from-primary-dark hover:to-primary shadow-lg"
-            >
-              <Link to="/map">Explore Map</Link>
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2 rounded-lg hover:bg-accent transition-colors"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? (
-              <X className="w-6 h-6 text-primary" />
-            ) : (
-              <Menu className="w-6 h-6 text-foreground" />
-            )}
-          </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden py-4 border-t border-primary/20 animate-fade-in bg-gradient-to-b from-accent/50 to-background">
-            <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setIsOpen(false)}
-                  className={`px-4 py-3 rounded-lg text-sm font-medium transition-all ${
-                    isActive(link.path)
-                      ? "bg-primary text-primary-foreground shadow-md"
-                      : "text-foreground hover:bg-accent-hover"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              ))}
-              <Button 
-                variant="default" 
-                size="sm" 
-                asChild
-                className="mx-4 mt-2 bg-gradient-to-r from-primary to-primary-dark"
-              >
-                <Link to="/map" onClick={() => setIsOpen(false)}>Explore Map</Link>
-              </Button>
-            </div>
-          </div>
-        )}
+  useEffect(() => setOpen(false), [location.pathname]);
+  return <nav className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background" aria-label="Main navigation">
+    <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-4 px-5 sm:px-10">
+      <Link to="/" className="flex items-center gap-3" aria-label="Protecting the Gains home">
+        <span className="flex h-10 w-10 items-center justify-center bg-primary text-primary-foreground rounded-sm"><MapPin className="h-6 w-6" strokeWidth={2.5} /></span>
+        <span className="text-sm font-extrabold uppercase leading-[1.15]">Protecting<br />the Gains<span className="text-primary-dark">.</span></span>
+      </Link>
+      <div className="hidden lg:flex h-full items-center gap-7">
+        {navLinks.map(link => <Link key={link.path} to={link.path} aria-current={location.pathname === link.path ? "page" : undefined} className={`flex h-full items-center border-b-2 pt-0.5 text-sm font-semibold transition-colors ${location.pathname === link.path ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"}`}>{link.name}</Link>)}
       </div>
-    </nav>
-  );
-};
-
-export default Navbar;
+      <div className="flex items-center gap-3">
+        <Button asChild className="hidden sm:inline-flex rounded-sm font-bold"><Link to="/map">Explore Uganda <ArrowUpRight /></Link></Button>
+        <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation">{open ? <X /> : <Menu />}</Button>
+      </div>
+    </div>
+    {open && <div id="mobile-navigation" className="lg:hidden border-t border-border bg-background px-5 py-4 shadow-lg">
+      {navLinks.map((link, i) => <Link key={link.path} to={link.path} className={`flex items-center justify-between border-b border-border py-4 text-xl font-bold ${location.pathname === link.path ? "text-primary-dark" : "text-foreground"}`}><span><span className="mr-4 text-xs text-muted-foreground">0{i + 1}</span>{link.name}</span><ArrowUpRight className="h-5 w-5" /></Link>)}
+    </div>}
+  </nav>;
+}

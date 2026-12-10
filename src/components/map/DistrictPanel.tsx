@@ -124,7 +124,7 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
+        className="fixed inset-x-0 bottom-0 top-16 bg-hero/60 backdrop-blur-sm z-40"
       />
       
       {/* Panel */}
@@ -133,12 +133,12 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.9 }}
         transition={{ type: "spring", damping: 25, stiffness: 200 }}
-        className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none p-4 overflow-hidden"
+        className="fixed inset-x-0 bottom-0 top-16 flex items-center justify-center z-40 pointer-events-none p-3 sm:p-6 overflow-hidden"
       >
-        <div className="w-full sm:w-[90vw] md:w-[85vw] lg:w-[600px] max-h-[95vh] bg-background border border-border shadow-2xl rounded-xl overflow-hidden flex flex-col pointer-events-auto" onClick={(e) => e.stopPropagation()}>
-        <div className="h-full flex flex-col">
+        <div role="dialog" aria-modal="true" aria-label={`${district.name} achievements`} className="w-full max-w-[720px] max-h-[calc(100dvh-6rem)] bg-background border border-border shadow-2xl rounded-md overflow-hidden flex flex-col pointer-events-auto" onClick={(e) => e.stopPropagation()}>
+        <div className="min-h-0 flex flex-col">
           {/* Header */}
-          <div className="bg-primary p-4 sm:p-6 text-secondary">
+          <div className="bg-primary p-4 sm:p-6 text-primary-foreground shrink-0">
             <div className="flex items-start justify-between mb-4 gap-4">
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-2 flex-wrap">
@@ -150,6 +150,7 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
                 <h2 className="text-2xl sm:text-3xl font-bold line-clamp-2">{district.name}</h2>
               </div>
               <Button
+                aria-label="Close district details"
                 variant="ghost"
                 size="icon"
                 onClick={onClose}
@@ -167,7 +168,7 @@ const DistrictPanel = ({ district, onClose, selectedSector }: DistrictPanelProps
           </div>
 
           {/* Content */}
-          <div className="flex-1 p-4 sm:p-6 overflow-y-scroll min-h-0 scrollbar-thin scrollbar-thumb-primary scrollbar-track-transparent">
+          <div className="flex-1 p-4 sm:p-6 overflow-y-auto min-h-0">
             {/* Featured visual evidence (before → after) */}
             {achievements.length > 0 && (
               <div className="space-y-4 mb-8">
