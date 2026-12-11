@@ -19,6 +19,7 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        flag: { black: "hsl(var(--flag-black))", yellow: "hsl(var(--flag-yellow))", red: "hsl(var(--flag-red))" },
         hero: {
           DEFAULT: "hsl(var(--hero))",
           foreground: "hsl(var(--hero-foreground))",

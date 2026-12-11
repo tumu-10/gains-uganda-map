@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronLeft, ChevronRight, ExternalLink, MapPin, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, MapPin, Calendar, TrendingUp, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 
 interface Achievement {
   title: string;
@@ -10,9 +10,12 @@ interface Achievement {
   afterImage: string;
   description: string;
   futureVision?: string;
-  images?: string[]; // Array of all images for slideshow
+  images?: string[];
+  captions?: string[];
   details?: string;
   impact?: string;
+  facts?: string[];
+  sources?: { label: string; url: string }[];
 }
 
 interface AchievementDetailModalProps {
@@ -21,300 +24,125 @@ interface AchievementDetailModalProps {
   onClose: () => void;
 }
 
+const tabs = [
+  { key: "overview", label: "Overview" },
+  { key: "impact", label: "Impact" },
+  { key: "next", label: "What's next" },
+] as const;
+
+const ease = [0.22, 1, 0.36, 1] as const;
+
 const AchievementDetailModal = ({ achievement, districtName, onClose }: AchievementDetailModalProps) => {
-  const [currentView, setCurrentView] = useState<"before" | "after" | "future">("before");
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [index, setIndex] = useState(0);
+  const [tab, setTab] = useState<(typeof tabs)[number]["key"]>("overview");
+
+  const images = achievement
+    ? Array.from(new Set(achievement.images?.length ? achievement.images : [achievement.beforeImage, achievement.afterImage].filter(Boolean)))
+    : [];
+
+  useEffect(() => {
+    setIndex(0);
+    setTab("overview");
+  }, [achievement?.title]);
+
+  useEffect(() => {
+    if (!achievement) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") setIndex((i) => (i + 1) % images.length);
+      if (e.key === "ArrowLeft") setIndex((i) => (i - 1 + images.length) % images.length);
+    };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [achievement, images.length, onClose]);
 
   if (!achievement) return null;
 
-  const hasMultipleImages = achievement.images && achievement.images.length > 0;
-  const displayImages = hasMultipleImages ? achievement.images! : [achievement.beforeImage, achievement.afterImage];
-
-  const views = [
-    { key: "before", label: "Before", icon: Calendar },
-    { key: "after", label: "Current", icon: TrendingUp },
-    { key: "future", label: "Future Vision", icon: MapPin },
-  ];
-
-  const currentIndex = views.findIndex(v => v.key === currentView);
-
-  const nextView = () => {
-    const nextIndex = (currentIndex + 1) % views.length;
-    setCurrentView(views[nextIndex].key as any);
-  };
-
-  const prevView = () => {
-    const prevIndex = (currentIndex - 1 + views.length) % views.length;
-    setCurrentView(views[prevIndex].key as any);
-  };
-
-  const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % displayImages.length);
-  };
-
-  const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + displayImages.length) % displayImages.length);
-  };
+  const caption = achievement.captions?.[index] ?? (images.length > 1 && index === 0 && achievement.beforeImage === images[0] ? "Before" : "Project photograph");
+  const nextText = achievement.futureVision ?? "Continued expansion, maintenance, and community monitoring through citizen feedback.";
 
   return (
     <AnimatePresence>
-      {/* Backdrop */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        onClick={onClose}
-        className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50"
-      />
-
-      {/* Modal */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.9 }}
-        transition={{ type: "spring", damping: 25, stiffness: 200 }}
-        className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[95vw] sm:w-[90vw] md:w-[85vw] lg:w-[800px] max-h-[90vh] sm:max-h-[85vh] bg-background border border-border shadow-2xl rounded-xl z-51 overflow-hidden flex flex-col"
-      >
-        {/* Header */}
-        <div className="bg-primary p-4 sm:p-6 text-secondary flex items-start justify-between gap-4">
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-2 flex-wrap">
-              <MapPin className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
-              <Badge variant="outline" className="bg-white/20 text-secondary border-white/30 text-xs sm:text-sm">
-                {districtName}
-              </Badge>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold line-clamp-2">{achievement.title}</h2>
-          </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onClose}
-            className="text-secondary hover:bg-white/20 flex-shrink-0"
-          >
-            <X className="w-4 h-4 sm:w-5 sm:h-5" />
-          </Button>
-        </div>
-
-        {/* Content */}
-        <div className="flex-1 p-4 sm:p-6 overflow-y-auto">
-          <div className="space-y-6">
-          {/* Navigation Tabs */}
-          <div className="flex items-center justify-center gap-2 border-b pb-4 overflow-x-auto">
-            {views.map(({ key, label, icon: Icon }) => (
-              <Button
-                key={key}
-                variant={currentView === key ? "default" : "outline"}
-                size="sm"
-                onClick={() => setCurrentView(key as any)}
-                className="gap-1 sm:gap-2 text-xs sm:text-sm whitespace-nowrap"
-              >
-                <Icon className="w-3 h-3 sm:w-4 sm:h-4" />
-                <span className="hidden sm:inline">{label}</span>
-                <span className="sm:hidden">{label.split(" ")[0]}</span>
-              </Button>
-            ))}
-          </div>
-
-          {/* Content with Animation */}
-          <div className="relative min-h-[300px] sm:min-h-[400px]">
+      <motion.div key="backdrop" className="fixed inset-0 z-[60] bg-hero/75 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+      <div className="pointer-events-none fixed inset-0 z-[61] flex items-center justify-center p-3 sm:p-6">
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label={achievement.title}
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 24 }}
+          transition={{ duration: 0.35, ease }}
+          className="pointer-events-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-5xl flex-col overflow-hidden rounded-md bg-background shadow-2xl md:grid md:grid-cols-[1.15fr_1fr]"
+        >
+          <div className="relative h-64 shrink-0 bg-hero sm:h-80 md:h-auto md:min-h-[560px]">
             <AnimatePresence mode="wait">
-              <motion.div
-                key={currentView}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.3 }}
-                className="space-y-4"
-              >
-                {currentView === "before" && (
-                  <div className="space-y-4">
-                    <div className="relative rounded-lg overflow-hidden border-2 border-muted">
-                      {hasMultipleImages ? (
-                        <>
-                          <img
-                            src={displayImages[currentImageIndex]}
-                            alt={`${achievement.title} view ${currentImageIndex + 1}`}
-                            className="w-full h-[250px] sm:h-[400px] object-cover"
-                          />
-                          <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                            <Badge className="bg-secondary text-secondary-foreground">
-                              Image {currentImageIndex + 1} of {displayImages.length}
-                            </Badge>
-                            <div className="flex gap-2">
-                              <Button
-                                size="sm"
-                                variant="secondary"
-                                onClick={prevImage}
-                                className="h-8 w-8 p-0"
-                              >
-                                ←
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="secondary"
-                                onClick={nextImage}
-                                className="h-8 w-8 p-0"
-                              >
-                                →
-                              </Button>
-                            </div>
-                          </div>
-                        </>
-                      ) : (
-                        <>
-                          <img
-                            src={achievement.beforeImage}
-                            alt={`${achievement.title} before development`}
-                            className="w-full h-[250px] sm:h-[400px] object-cover"
-                          />
-                          <div className="absolute top-4 left-4">
-                            <Badge className="bg-secondary text-secondary-foreground">
-                              Before Development
-                            </Badge>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                    <div className="bg-muted p-4 sm:p-6 rounded-lg">
-                      <h4 className="font-semibold mb-2 text-base sm:text-lg">Initial State</h4>
-                      <p className="text-muted-foreground text-sm sm:text-base">
-                        This shows the state of {achievement.title} before the government initiatives began.
-                        The transformation showcases the commitment to national development and infrastructure improvement.
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                {currentView === "after" && (
-                  <div className="space-y-4">
-                    <div className="relative rounded-lg overflow-hidden border-2 border-primary">
-                      <img
-                        src={achievement.afterImage}
-                        alt={`${achievement.title} after development`}
-                        className="w-full h-[250px] sm:h-[400px] object-cover"
-                      />
-                      <div className="absolute top-4 left-4">
-                        <Badge className="bg-primary text-primary-foreground">
-                          Current State
-                        </Badge>
-                      </div>
-                    </div>
-                    <div className="bg-accent p-4 sm:p-6 rounded-lg space-y-4">
-                      <div>
-                        <h4 className="font-semibold mb-2 text-base sm:text-lg">Transformation Achieved</h4>
-                        <p className="text-foreground text-sm sm:text-base leading-relaxed">{achievement.description}</p>
-                      </div>
-                      
-                      {achievement.details && (
-                        <div className="pt-3 border-t border-border/50">
-                          <h4 className="font-semibold text-sm mb-2">Project Details</h4>
-                          <p className="text-sm text-muted-foreground leading-relaxed">{achievement.details}</p>
-                        </div>
-                      )}
-                      
-                      {achievement.impact && (
-                        <div className="pt-3 border-t border-border/50">
-                          <h4 className="font-semibold text-sm mb-2">Impact & Benefits</h4>
-                          <p className="text-sm text-muted-foreground leading-relaxed">{achievement.impact}</p>
-                        </div>
-                      )}
-                      
-                      <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground pt-3 border-t border-border/50">
-                        <li className="flex items-start gap-2">
-                          <span className="text-primary mt-1">✓</span>
-                          <span>World-class infrastructure and facilities</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-primary mt-1">✓</span>
-                          <span>Enhanced service delivery for citizens</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-primary mt-1">✓</span>
-                          <span>Improved economic opportunities for the region</span>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                )}
-
-                {currentView === "future" && (
-                  <div className="space-y-4">
-                    <div className="relative rounded-lg overflow-hidden border-2 border-primary-glow">
-                      <img
-                        src={achievement.afterImage}
-                        alt={`${achievement.title} future vision`}
-                        className="w-full h-[250px] sm:h-[400px] object-cover brightness-110"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
-                      <div className="absolute top-4 left-4">
-                        <Badge className="bg-primary-glow text-secondary text-xs sm:text-sm">
-                          Future Vision 2026-2031
-                        </Badge>
-                      </div>
-                    </div>
-                    <div className="bg-primary/10 border border-primary/20 p-4 sm:p-6 rounded-lg">
-                      <h4 className="font-semibold mb-3 text-base sm:text-lg">Continued Development Plans</h4>
-                      <ul className="space-y-3 text-xs sm:text-sm">
-                        <li className="flex items-start gap-2">
-                          <span className="text-primary mt-1">→</span>
-                          <span className="text-foreground">Expansion and modernization of existing facilities</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-primary mt-1">→</span>
-                          <span className="text-foreground">Integration with national development networks</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-primary mt-1">→</span>
-                          <span className="text-foreground">Sustainable maintenance and upgrade programs</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-primary mt-1">→</span>
-                          <span className="text-foreground">Community capacity building and skills development</span>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                )}
-              </motion.div>
+              <motion.img key={images[index]} src={images[index]} alt={`${achievement.title}, image ${index + 1}`} className="absolute inset-0 h-full w-full object-cover" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5, ease }} />
             </AnimatePresence>
-
-            {/* Navigation Arrows */}
-            <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 flex justify-between px-2 sm:px-4 pointer-events-none">
-              <Button
-                variant="outline"
-                size="icon"
-                onClick={prevView}
-                className="pointer-events-auto bg-background/95 hover:bg-accent h-8 w-8 sm:h-10 sm:w-10"
-              >
-                <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
-              </Button>
-              <Button
-                variant="outline"
-                size="icon"
-                onClick={nextView}
-                className="pointer-events-auto bg-background/95 hover:bg-accent h-8 w-8 sm:h-10 sm:w-10"
-              >
-                <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
-              </Button>
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-hero/90 to-transparent p-4 pt-16 text-hero-foreground">
+              <p className="text-xs font-medium">{caption}</p>
+              <div className="mt-3 flex items-center justify-between gap-3">
+                <span className="text-xs tabular-nums">{index + 1} / {images.length}</span>
+                {images.length > 1 && (
+                  <div className="flex gap-2">
+                    <Button size="icon" variant="hero" aria-label="Previous image" onClick={() => setIndex((i) => (i - 1 + images.length) % images.length)}><ChevronLeft className="h-4 w-4" /></Button>
+                    <Button size="icon" variant="hero" aria-label="Next image" onClick={() => setIndex((i) => (i + 1) % images.length)}><ChevronRight className="h-4 w-4" /></Button>
+                  </div>
+                )}
+              </div>
+              {images.length > 1 && (
+                <div className="mt-3 flex gap-1.5">
+                  {images.map((img, i) => (
+                    <button key={img} aria-label={`Show image ${i + 1}`} onClick={() => setIndex(i)} className={`h-1 flex-1 rounded-full transition-colors ${i === index ? "bg-primary" : "bg-hero-foreground/35"}`} />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
-          {/* Progress Indicator */}
-          <div className="flex items-center justify-center gap-2 px-4">
-            {views.map(({ key }) => (
-              <button
-                key={key}
-                onClick={() => setCurrentView(key as any)}
-                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full transition-all ${
-                  currentView === key ? "w-6 sm:w-8 bg-primary" : "bg-muted"
-                }`}
-              />
-            ))}
+          <div className="flex min-h-0 flex-col">
+            <div className="flag-rule h-1.5 shrink-0" />
+            <div className="flex items-start justify-between gap-4 border-b p-5">
+              <div>
+                <Badge variant="outline" className="mb-3 gap-1"><MapPin className="h-3 w-3" />{districtName}</Badge>
+                <h2 className="text-2xl font-bold leading-tight sm:text-3xl">{achievement.title}</h2>
+              </div>
+              <Button size="icon" variant="ghost" onClick={onClose} aria-label="Close project details"><X className="h-5 w-5" /></Button>
+            </div>
+            <div className="flex shrink-0 gap-1 border-b px-5" role="tablist">
+              {tabs.map((t) => (
+                <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)} className={`border-b-2 px-3 py-3 text-sm font-semibold transition-colors ${tab === t.key ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>{t.label}</button>
+              ))}
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto p-5">
+              <AnimatePresence mode="wait">
+                <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease }} className="space-y-4 text-sm leading-relaxed">
+                  {tab === "overview" && (<><p className="text-base">{achievement.description}</p>{achievement.details && <p className="text-muted-foreground">{achievement.details}</p>}</>)}
+                  {tab === "impact" && (
+                    <>
+                      {achievement.impact && <p>{achievement.impact}</p>}
+                      {achievement.facts?.length ? (
+                        <ul className="space-y-2">{achievement.facts.map((f) => <li key={f} className="flex gap-3 rounded-md bg-muted p-3"><span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary" />{f}</li>)}</ul>
+                      ) : !achievement.impact && <p className="text-muted-foreground">Impact figures for this project have not been published in this prototype yet.</p>}
+                    </>
+                  )}
+                  {tab === "next" && <p className="rounded-md border-l-4 border-flag-red bg-muted p-4">{nextText}</p>}
+                </motion.div>
+              </AnimatePresence>
+              {achievement.sources?.length ? (
+                <div className="mt-6 border-t pt-4">
+                  <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Sources</p>
+                  <ul className="space-y-1.5">{achievement.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline">{s.label}<ExternalLink className="h-3.5 w-3.5" /></a></li>)}</ul>
+                </div>
+              ) : null}
+            </div>
           </div>
-        </div>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </AnimatePresence>
   );
 };

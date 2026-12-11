@@ -12,6 +12,9 @@ All colors MUST be HSL.
     --foreground: 60 5% 8%;
     --hero: 60 5% 8%;
     --hero-foreground: 0 0% 100%;
+    --flag-black: 0 0% 4%;
+    --flag-yellow: 50 100% 50%;
+    --flag-red: 356 82% 46%;
 
     --card: 0 0% 100%;
     --card-foreground: 0 0% 10%;
@@ -162,4 +165,9 @@ All colors MUST be HSL.
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@layer utilities {
+  .flag-stripes { background: linear-gradient(180deg, hsl(var(--flag-black)) 0 33.33%, hsl(var(--flag-yellow)) 33.33% 66.66%, hsl(var(--flag-red)) 66.66% 100%); }
+  .flag-rule { background: linear-gradient(90deg, hsl(var(--flag-black)) 0 33.33%, hsl(var(--flag-yellow)) 33.33% 66.66%, hsl(var(--flag-red)) 66.66% 100%); }
 }
