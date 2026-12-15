@@ -171,3 +171,7 @@ All colors MUST be HSL.
   .flag-stripes { background: linear-gradient(180deg, hsl(var(--flag-black)) 0 33.33%, hsl(var(--flag-yellow)) 33.33% 66.66%, hsl(var(--flag-red)) 66.66% 100%); }
   .flag-rule { background: linear-gradient(90deg, hsl(var(--flag-black)) 0 33.33%, hsl(var(--flag-yellow)) 33.33% 66.66%, hsl(var(--flag-red)) 66.66% 100%); }
 }
+@layer components {
+  .district-marker-dot { display: block; width: 28px; height: 28px; border: 3px solid hsl(var(--background)); border-radius: 50%; background: hsl(var(--primary)); box-shadow: 0 0 0 2px hsl(var(--hero) / .6); transition: transform .2s ease; }
+  .district-marker:hover .district-marker-dot, .district-marker:focus .district-marker-dot { transform: scale(1.18); background: hsl(var(--flag-red)); }
+}

@@ -16,6 +16,9 @@ export interface Gains {
   sports: string[];
   trade: string[];
   infrastructure?: string[];
+  energy?: string[];
+  agriculture?: string[];
+  oil?: string[];
 }
 
 export type SectorType = keyof Gains;

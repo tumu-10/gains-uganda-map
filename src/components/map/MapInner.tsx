@@ -1,167 +1,40 @@
-import { useEffect, useRef } from "react";
-import type { LatLngExpression } from "leaflet";
+import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { District, SectorType } from "@/types";
-
-// Fix for default marker icons in Leaflet
-import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
-import markerIcon from "leaflet/dist/images/marker-icon.png";
-import markerShadow from "leaflet/dist/images/marker-shadow.png";
-
-let iconsPatched = false;
-function ensureLeafletIconsPatched() {
-  if (iconsPatched) return;
-  // @ts-ignore - internal leaflet field
-  delete (L.Icon.Default.prototype as any)._getIconUrl;
-  L.Icon.Default.mergeOptions({
-    iconUrl: markerIcon,
-    iconRetinaUrl: markerIcon2x,
-    shadowUrl: markerShadow,
-  });
-  iconsPatched = true;
-}
-
-interface MapInnerProps {
-  districts: District[];
-  onDistrictClick: (district: District) => void;
-  selectedSector?: SectorType | "all";
-}
-
-const ugandaCenter: LatLngExpression = [1.3733, 32.2903];
-
-export default function MapInner({ districts, onDistrictClick, selectedSector = "all" }: MapInnerProps) {
-  const mapContainerRef = useRef<HTMLDivElement | null>(null);
-  const mapRef = useRef<L.Map | null>(null);
-  const markersLayerRef = useRef<L.LayerGroup | null>(null);
-
-  // Initialize map once
+interface Props { districts: District[]; onDistrictClick: (d: District) => void; selectedSector?: SectorType | "all"; selectedDistrict: District | null; satellite?: boolean; resetKey?: number; }
+export default function MapInner({ districts, onDistrictClick, selectedDistrict, satellite = false, resetKey = 0 }: Props) {
+  const container = useRef<HTMLDivElement>(null);
+  const map = useRef<L.Map | null>(null);
+  const layer = useRef<L.LayerGroup | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [tileError, setTileError] = useState(false);
   useEffect(() => {
-    ensureLeafletIconsPatched();
-
-    if (mapRef.current || !mapContainerRef.current) return;
-
-    const map = L.map(mapContainerRef.current as HTMLDivElement, {
-      center: ugandaCenter as [number, number],
-      zoom: 7,
-      zoomControl: true,
-    });
-
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 19,
-    }).addTo(map);
-
-    markersLayerRef.current = L.layerGroup().addTo(map);
-    mapRef.current = map;
-
-    return () => {
-      map.remove();
-      mapRef.current = null;
-      markersLayerRef.current = null;
-    };
+    if (!container.current) return;
+    const instance = L.map(container.current, { center: [1.3733, 32.2903], zoom: 7, zoomControl: false, preferCanvas: true });
+    L.control.zoom({ position: "topright" }).addTo(instance);
+    map.current = instance; layer.current = L.layerGroup().addTo(instance);
+    const resize = new ResizeObserver(() => instance.invalidateSize()); resize.observe(container.current);
+    return () => { resize.disconnect(); instance.remove(); map.current = null; layer.current = null; };
   }, []);
-
-  // Update markers when districts or sector changes
   useEffect(() => {
-    if (!mapRef.current || !markersLayerRef.current) return;
-
-    const layer = markersLayerRef.current;
-    layer.clearLayers();
-
-    // Filter districts based on selected sector
-    const filteredDistricts = selectedSector === "all" 
-      ? districts 
-      : districts.filter(district => {
-          const sectorGains = district.gains[selectedSector as SectorType];
-          return sectorGains && sectorGains.length > 0;
-        });
-
-    const customIcon = new L.Icon({
-      iconUrl: markerIcon,
-      iconRetinaUrl: markerIcon2x,
-      shadowUrl: markerShadow,
-      iconSize: [25, 41],
-      iconAnchor: [12, 41],
-      popupAnchor: [1, -34],
-      shadowSize: [41, 41],
+    if (!map.current) return;
+    setLoading(true); setTileError(false);
+    const tiles = L.tileLayer(satellite ? "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}" : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: satellite ? "Tiles © Esri and partners" : '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map.current);
+    tiles.on("load", () => setLoading(false)); tiles.on("tileerror", () => { setTileError(true); setLoading(false); });
+    return () => { tiles.remove(); };
+  }, [satellite]);
+  useEffect(() => {
+    if (!layer.current) return;
+    layer.current.clearLayers();
+    districts.forEach(d => {
+      const icon = L.divIcon({ className: "district-marker", html: '<span class="district-marker-dot"></span>', iconSize: [28, 28], iconAnchor: [14, 14] });
+      const marker = L.marker(d.coordinates, { icon, title: `Open ${d.name} achievements`, alt: `${d.name} achievements`, keyboard: true });
+      marker.bindTooltip(d.name, { direction: "top", offset: [0, -12] });
+      marker.on("click", () => onDistrictClick(d)); marker.addTo(layer.current as L.LayerGroup);
     });
-
-    // Create custom colored icons based on sector
-    const getSectorColor = (sector: SectorType | "all") => {
-      const colors: Record<SectorType | "all", string> = {
-        all: "#3b82f6",
-        transport: "#f97316",
-        health: "#10b981",
-        education: "#8b5cf6",
-        water: "#06b6d4",
-        security: "#ef4444",
-        sports: "#f59e0b",
-        trade: "#ec4899",
-        infrastructure: "#6366f1"
-      };
-      return colors[sector];
-    };
-
-    filteredDistricts.forEach((district) => {
-      const color = getSectorColor(selectedSector || "all");
-      
-      // Create colored icon using CSS
-      const coloredIcon = L.divIcon({
-        className: 'custom-marker',
-        html: `
-          <div style="
-            background-color: ${color};
-            width: 25px;
-            height: 41px;
-            border-radius: 50% 50% 50% 0;
-            transform: rotate(-45deg);
-            border: 2px solid white;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-          ">
-            <div style="
-              position: absolute;
-              top: 50%;
-              left: 50%;
-              transform: translate(-50%, -50%) rotate(45deg);
-              color: white;
-              font-size: 16px;
-            ">📍</div>
-          </div>
-        `,
-        iconSize: [25, 41],
-        iconAnchor: [12, 41],
-        popupAnchor: [1, -34],
-      });
-
-      const marker = L.marker(district.coordinates as LatLngExpression, { icon: coloredIcon });
-      
-      let popupContent = `
-        <div class="p-2">
-          <h3 class="font-bold text-lg">${district.name}</h3>
-          <p class="text-sm">${district.region} Region</p>`;
-      
-      if (selectedSector !== "all") {
-        const sectorGains = district.gains[selectedSector as SectorType];
-        popupContent += `
-          <div class="mt-2 text-xs">
-            <strong>${selectedSector.toUpperCase()} Projects:</strong>
-            <ul class="list-disc ml-4 mt-1">
-              ${sectorGains.slice(0, 3).map(gain => `<li>${gain}</li>`).join('')}
-            </ul>
-          </div>`;
-      }
-      
-      popupContent += `
-          <button data-district-id="${district.id}" class="mt-2 text-primary text-sm font-medium underline">View Details →</button>
-        </div>`;
-      
-      marker.bindPopup(popupContent);
-      marker.on("click", () => onDistrictClick(district));
-      layer.addLayer(marker);
-    });
-  }, [districts, onDistrictClick, selectedSector]);
-
-  return <div ref={mapContainerRef} className="h-full w-full rounded-lg overflow-hidden shadow-lg" style={{ zIndex: 1 }} />;
+  }, [districts, onDistrictClick]);
+  useEffect(() => { if (selectedDistrict) map.current?.flyTo(selectedDistrict.coordinates, 9, { duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : .6 }); }, [selectedDistrict]);
+  useEffect(() => { if (resetKey) map.current?.setView([1.3733, 32.2903], 7); }, [resetKey]);
+  return <><div ref={container} className="h-full w-full" role="region" aria-label="Interactive Uganda district map" />{loading && <div role="status" className="pointer-events-none absolute right-14 top-4 z-[400] rounded-md bg-background px-3 py-2 text-xs shadow-md">Loading map tiles…</div>}{tileError && <div role="status" className="absolute bottom-3 right-3 z-[400] max-w-xs rounded-md bg-background p-2 text-xs">Some map tiles could not load. District markers and search remain available.</div>}</>;
 }
-

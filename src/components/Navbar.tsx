@@ -9,6 +9,7 @@ export default function Navbar() {
   const location = useLocation();
   useEffect(() => setOpen(false), [location.pathname]);
   return <nav className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background" aria-label="Main navigation">
+    <div className="flag-rule absolute inset-x-0 top-0 h-1" />
     <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-4 px-5 sm:px-10">
       <Link to="/" className="flex items-center gap-3" aria-label="Protecting the Gains home">
         <span className="flex h-10 w-10 items-center justify-center bg-primary text-primary-foreground rounded-sm"><MapPin className="h-6 w-6" strokeWidth={2.5} /></span>

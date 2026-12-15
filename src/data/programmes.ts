@@ -1,3 +1,4 @@
+import stadiumSigning from "@/assets/media/akii-bua-signing.jpg.asset.json";
 import genMk from "@/assets/media/gen-mk.jpg.asset.json";
 import coffeeIrrigation from "@/assets/media/coffee-irrigation.jpg.asset.json";
 import liraCity from "@/assets/media/lira-city.jpg.asset.json";
@@ -81,7 +82,7 @@ export const programmes: Programme[] = [
     facts: ["Planned capacity: 60,000 barrels per day", "Located in Kabaale Industrial Park, Hoima", "Supports fuel security and petrochemical industries"],
     next: "Financing, construction, and links to Hoima's airport and road network.",
     images: [{ src: hoimaOilWells.url, caption: "Oil-field area in Hoima. Photo: Wikimedia Commons, CC BY-SA 4.0" }],
-    sources: [{ label: "Petroleum Authority of Uganda", url: "https://www.pau.go.ug/" }],
+    sources: [{ label: "Petroleum Authority of Uganda", url: "https://www.pau.go.ug/the-uganda-refinery-project/" }],
   },
   {
     id: "eacop",
@@ -89,12 +90,12 @@ export const programmes: Programme[] = [
     theme: "oil",
     location: "Hoima to Tanga, Tanzania",
     status: "Under construction",
-    summary: "A heated export pipeline of about 1,443 km carrying crude from the Albertine region to Tanga port.",
+    summary: "A heated export pipeline of about 1,447 km carrying crude from the Albertine region to Tanga port.",
     details: "EACOP links Uganda's oil fields to an Indian Ocean export terminal. Land, local content, and skills programmes are part of the project.",
-    facts: ["About 1,443 km long", "Starts in Hoima District", "Exports through Tanga, Tanzania"],
+    facts: ["About 1,447 km long", "Starts in Hoima District", "Exports through Tanga, Tanzania"],
     next: "Completion alongside first oil production in the Albertine region.",
     images: [{ src: pipelineRoute.url, caption: "Planned Uganda–Tanzania pipeline route. Image: Wikimedia Commons, CC BY-SA 4.0" }, { src: hoimaOilWells.url, caption: "Albertine oil region in Hoima" }],
-    sources: [{ label: "EACOP project", url: "https://eacop.com/" }],
+    sources: [{ label: "EACOP project", url: "https://www.eacop.com/faqs/" }],
   },
   {
     id: "anti-corruption",
@@ -119,7 +120,7 @@ export const programmes: Programme[] = [
     details: "Built by SAMCO National Construction Company, the complex includes an athletics track, a 2,000-seat indoor arena, a semi-Olympic swimming pool, outdoor courts, training pitches, and parking for 1,000 vehicles.",
     facts: ["20,000-seat main stadium", "Construction began May 2025", "Handover scheduled for January 2027"],
     next: "AFCON 2027 matches and a long-term sports hub for northern Uganda.",
-    images: [{ src: liraCity.url, caption: "Lira City. Photo: Wikimedia Commons, CC BY-SA 3.0" }],
+    images: [{ src: stadiumSigning.url, caption: "Official Akii-Bua stadium contract signing, December 2024. Photo: State House Uganda" }, { src: liraCity.url, caption: "Lira City. Photo: Wikimedia Commons, CC BY-SA 3.0" }],
     sources: [{ label: "Daily Monitor progress report", url: "https://www.monitor.co.ug/uganda/sports/soccer/akii-bua-stadium-85-complete-handover-set-for-january-11193314" }, { label: "State House contract signing", url: "https://statehouse.go.ug/government-and-samco-sign-contract-for-construction-of-akii-bua-olympic-stadium/" }],
   },
 ];
@@ -131,10 +132,10 @@ export const genMkProfile = {
   imageCredit: "Photo: Wikimedia Commons, CC BY 4.0",
   summary: "Gen. MK's supporters began the MK Movement in 2022 and relaunched it as the Patriotic League of Uganda in February 2024, presenting it as a non-partisan civic organisation.",
   calls: [
-    { title: "Patriotism", text: "Take pride in Uganda and act on the duties of citizenship." },
-    { title: "National service", text: "Serve communities and support peace, unity, and stability." },
-    { title: "Fight corruption", text: "Oppose wastage of public resources and protect public projects." },
-    { title: "Protect the environment", text: "Care for land, water, and wildlife for future generations." },
+    { title: "Patriotism", text: "The statement identifies good citizenship and national pride as civic aims." },
+    { title: "National service", text: "The statement includes national service, unity, peace, and stability." },
+    { title: "Fight corruption", text: "Combating corruption and wastage of public resources is a stated aim." },
+    { title: "Protect the environment", text: "Protection of the environment and vulnerable people features in the statement." },
   ],
   sources: [{ label: "The Independent: MK Movement becomes PLU", url: "https://www.independent.co.ug/mk-movement-turns-into-national-patriotic-league-of-uganda/" }, { label: "The Kampala Report", url: "https://www.thekampalareport.com/latest/2024020734786/mk-movement-rebrands-to-patriotic-league-of-uganda.html" }],
 };
