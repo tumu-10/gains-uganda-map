@@ -4,7 +4,7 @@
 - [x] Refine map presentation and verify desktop/mobile interactions.
 
 # Project explorer improvements
-- [ ] Expand sourced project coverage and add a factual Gen. MK profile with real imagery.
-- [ ] Make every project card open accessible details, photographs, and sources.
-- [ ] Improve map discovery, sector filtering, and mobile navigation.
-- [ ] Refresh the preloader and national-color accents; verify desktop and mobile flows.
+- [x] Expand sourced project coverage and add a factual Gen. MK profile with real imagery.
+- [x] Make every project card open accessible details, photographs, and sources.
+- [x] Improve map discovery, sector filtering, and mobile navigation.
+- [x] Refresh the preloader and national-color accents; verify desktop and mobile flows.

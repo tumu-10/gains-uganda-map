@@ -58,7 +58,7 @@ export default function Home() {
 
     <section className="border-b border-border bg-primary text-primary-foreground">
       <div className="max-w-[1600px] mx-auto px-6 sm:px-10 grid grid-cols-2 md:grid-cols-4">
-        {[{ value: String(gainsData.length).padStart(2, "0"), label: "Districts on the map" }, { value: `${projectCount}`, label: "Recorded achievements" }, { value: "10", label: "Development sectors" }, { value: "01", label: "Shared future" }].map((stat, i) => <div key={stat.label} className={`py-7 md:py-8 ${i % 2 === 1 ? "pl-6 border-l border-primary-foreground/20" : ""} md:pl-7 md:border-l md:first:border-l-0 md:first:pl-0`}><p className="text-4xl lg:text-5xl font-extrabold tabular-nums">{stat.value}<span className="text-lg ml-2">{i === 1 ? "+" : ""}</span></p><p className="mt-2 text-xs sm:text-sm font-medium">{stat.label}</p></div>)}
+        {[{ value: String(gainsData.length).padStart(2, "0"), label: "Districts on the map" }, { value: `${projectCount}`, label: "Recorded achievements" }, { value: String(new Set(gainsData.flatMap(d => Object.keys(d.gains))).size).padStart(2, "0"), label: "Development sectors" }, { value: "01", label: "Shared future" }].map((stat, i) => <div key={stat.label} className={`py-7 md:py-8 ${i % 2 === 1 ? "pl-6 border-l border-primary-foreground/20" : ""} md:pl-7 md:border-l md:first:border-l-0 md:first:pl-0`}><p className="text-4xl lg:text-5xl font-extrabold tabular-nums">{stat.value}<span className="text-lg ml-2">{i === 1 ? "+" : ""}</span></p><p className="mt-2 text-xs sm:text-sm font-medium">{stat.label}</p></div>)}
       </div>
     </section>
 

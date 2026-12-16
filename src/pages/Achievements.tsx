@@ -35,7 +35,7 @@ export default function Achievements() {
       <div className="flag-rule relative h-2" />
     </section>
     <div className="container px-4 py-10 md:py-14">
-      <div className="mb-8 flex gap-2 border-b" role="tablist" aria-label="Achievement sections">{tabs.map(t => <Button key={t.id} role="tab" aria-selected={tab === t.id} variant="ghost" className={`rounded-none border-b-2 px-3 sm:px-6 ${tab === t.id ? "border-primary bg-accent" : "border-transparent"}`} onClick={() => { update("tab", t.id); update("sector", "all"); }}>{t.label}</Button>)}</div>
+      <div className="mb-8 flex gap-2 border-b" role="tablist" aria-label="Achievement sections">{tabs.map(t => <Button key={t.id} role="tab" aria-selected={tab === t.id} variant="ghost" className={`rounded-none border-b-2 px-3 sm:px-6 ${tab === t.id ? "border-primary bg-accent" : "border-transparent"}`} onClick={() => setParams(previous => { const next = new URLSearchParams(previous); next.set("tab", t.id); next.set("sector", "all"); next.delete("q"); return next; }, { replace: true })}>{t.label}</Button>)}</div>
       {tab !== "youth" ? <>
         <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row">
           <div className="flex flex-wrap gap-2">{["all", ...categories].map(c => <Button key={c} size="sm" variant={sector === c ? "default" : "outline"} aria-pressed={sector === c} onClick={() => update("sector", c)} className="capitalize">{c === "all" ? "All projects" : c}</Button>)}</div>

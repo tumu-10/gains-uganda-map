@@ -16,7 +16,8 @@ export default function MapPage() {
   const [expanded, setExpanded] = useState(false);
   const [satellite, setSatellite] = useState(false);
   const [reset, setReset] = useState(0);
-  const sector = (params.get("sector") || "all") as SectorType | "all";
+  const requestedSector = params.get("sector") || "all";
+  const sector = (["all", "transport", "health", "education", "water", "security", "sports", "trade", "infrastructure", "energy", "agriculture", "oil"].includes(requestedSector) ? requestedSector : "all") as SectorType | "all";
   const query = params.get("q") || "";
   const update = (key: string, value: string) => setParams(previous => { const next = new URLSearchParams(previous); next.set(key, value); return next; }, { replace: true });
   const districts = (gainsData as District[]).filter(d => (sector === "all" || (d.gains[sector]?.length ?? 0) > 0) && `${d.name} ${d.region}`.toLowerCase().includes(query.toLowerCase()));

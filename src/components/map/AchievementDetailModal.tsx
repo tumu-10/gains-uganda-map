@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, ExternalLink, MapPin, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -34,6 +34,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 const AchievementDetailModal = ({ achievement, districtName, onClose }: AchievementDetailModalProps) => {
   const [index, setIndex] = useState(0);
+  const dialog = useRef<HTMLDivElement>(null);
   const [tab, setTab] = useState<(typeof tabs)[number]["key"]>("overview");
 
   const images = achievement
@@ -47,16 +48,25 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
 
   useEffect(() => {
     if (!achievement) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialog.current?.querySelector<HTMLButtonElement>('button[aria-label="Close project details"]')?.focus();
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Tab") {
+        const controls = Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]') ?? []);
+        const first = controls[0]; const last = controls[controls.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+        if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+      }
       if (e.key === "Escape") onClose();
-      if (e.key === "ArrowRight") setIndex((i) => (i + 1) % images.length);
-      if (e.key === "ArrowLeft") setIndex((i) => (i - 1 + images.length) % images.length);
+      if (e.key === "ArrowRight" && images.length) setIndex((i) => (i + 1) % images.length);
+      if (e.key === "ArrowLeft" && images.length) setIndex((i) => (i - 1 + images.length) % images.length);
     };
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      previousFocus?.focus();
     };
   }, [achievement, images.length, onClose]);
 
@@ -70,6 +80,7 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
       <motion.div key="backdrop" className="fixed inset-0 z-[60] bg-hero/75 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
       <div className="pointer-events-none fixed inset-0 z-[61] flex items-center justify-center p-3 sm:p-6">
         <motion.div
+          ref={dialog}
           role="dialog"
           aria-modal="true"
           aria-label={achievement.title}
@@ -97,7 +108,7 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
               {images.length > 1 && (
                 <div className="mt-3 flex gap-1.5">
                   {images.map((img, i) => (
-                    <button key={img} aria-label={`Show image ${i + 1}`} onClick={() => setIndex(i)} className={`h-1 flex-1 rounded-full transition-colors ${i === index ? "bg-primary" : "bg-hero-foreground/35"}`} />
+                    <Button variant="ghost" size="sm" key={img} aria-label={`Show image ${i + 1}`} onClick={() => setIndex(i)} className={`h-2 min-w-0 flex-1 rounded-full p-0 transition-colors ${i === index ? "bg-primary" : "bg-hero-foreground/35"}`} />
                   ))}
                 </div>
               )}
@@ -115,7 +126,7 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
             </div>
             <div className="flex shrink-0 gap-1 border-b px-5" role="tablist">
               {tabs.map((t) => (
-                <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)} className={`border-b-2 px-3 py-3 text-sm font-semibold transition-colors ${tab === t.key ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>{t.label}</button>
+                <Button variant="ghost" key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)} className={`h-auto rounded-none border-b-2 px-3 py-3 text-sm font-semibold transition-colors ${tab === t.key ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>{t.label}</Button>
               ))}
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto p-5">

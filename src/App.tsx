@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
+import { MotionConfig } from "framer-motion";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -25,13 +26,13 @@ const App = () => {
     }
   }, []);
 
-  const handlePreloaderComplete = () => {
+  const handlePreloaderComplete = useCallback(() => {
     sessionStorage.setItem("hasSeenPreloader", "true");
     setShowPreloader(false);
-  };
+  }, []);
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <MotionConfig reducedMotion="user"><QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
         <Sonner />
@@ -50,7 +51,7 @@ const App = () => {
           </Layout>
         </BrowserRouter>
       </TooltipProvider>
-    </QueryClientProvider>
+    </QueryClientProvider></MotionConfig>
   );
 };
 
