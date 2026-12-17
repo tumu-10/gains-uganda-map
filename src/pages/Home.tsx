@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowUpRight, ArrowRight, MapPin, Route, HeartPulse, GraduationCap, Droplets, ShieldCheck, Trophy, Store, Map as MapIcon } from "lucide-react";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import gainsData from "@/data/gains.json";
-import airport from "@/assets/achievements/hoima-airport-after.jpg";
+import airport from "@/assets/media/kabalega-first-flight.jpeg.asset.json";
 import bridge from "@/assets/achievements/jinja-bridge-after.jpg";
 import hospital from "@/assets/achievements/mulago-hospital-after.jpg";
 
@@ -19,7 +19,7 @@ const sectors = [
   { name: "Trade", description: "Markets, enterprise & local industry", icon: Store },
 ];
 const projects = [
-  { image: airport, title: "Kabalega International Airport", location: "Hoima", category: "Transport", description: "A new gateway for the Albertine region, connecting infrastructure, trade and opportunity." },
+  { image: airport.url, title: "Kabalega International Airport", location: "Hoima", category: "Transport", description: "First passenger flights arrived in 2026, with full operationalisation and a larger terminal still in progress." },
   { image: bridge, title: "Source of the Nile Bridge", location: "Jinja", category: "Infrastructure", description: "A landmark crossing of the Victoria Nile, linking communities across eastern Uganda." },
   { image: hospital, title: "Mulago National Referral Hospital", location: "Kampala", category: "Health", description: "Specialist healthcare and expanded medical facilities at Uganda’s national referral hospital." },
 ];

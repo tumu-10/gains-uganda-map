@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { MotionConfig } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -17,7 +17,7 @@ import Preloader from "./components/Preloader";
 const queryClient = new QueryClient();
 
 const App = () => {
-  const [showPreloader, setShowPreloader] = useState(true);
+  const [showPreloader, setShowPreloader] = useState(() => !sessionStorage.getItem("hasSeenPreloader"));
 
   useEffect(() => {
     const hasSeenPreloader = sessionStorage.getItem("hasSeenPreloader");

@@ -49,6 +49,7 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
   useEffect(() => {
     if (!achievement) return;
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
     dialog.current?.querySelector<HTMLButtonElement>('button[aria-label="Close project details"]')?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Tab") {
@@ -65,7 +66,7 @@ const AchievementDetailModal = ({ achievement, districtName, onClose }: Achievem
     document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
       previousFocus?.focus();
     };
   }, [achievement, images.length, onClose]);

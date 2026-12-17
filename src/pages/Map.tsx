@@ -22,6 +22,7 @@ export default function MapPage() {
   const update = (key: string, value: string) => setParams(previous => { const next = new URLSearchParams(previous); next.set(key, value); return next; }, { replace: true });
   const districts = (gainsData as District[]).filter(d => (sector === "all" || (d.gains[sector]?.length ?? 0) > 0) && `${d.name} ${d.region}`.toLowerCase().includes(query.toLowerCase()));
   const select = useCallback((district: District) => setSelected(district), []);
+  const closeDistrict = useCallback(() => setSelected(null), []);
   return <ErrorBoundary><div className="relative h-[calc(100dvh-4rem)] overflow-hidden bg-muted">
     <MapView districts={districts} onDistrictClick={select} selectedDistrict={selected} selectedSector={sector} satellite={satellite} resetKey={reset} />
     <div className="absolute left-3 right-3 top-3 z-30 max-w-sm overflow-hidden rounded-md border bg-background shadow-lg sm:left-5 sm:top-5">
@@ -34,6 +35,6 @@ export default function MapPage() {
     </div>
     <div className="absolute bottom-20 right-3 z-30 flex flex-col gap-2"><Button size="icon" variant={satellite ? "default" : "outline"} title="Switch satellite view" aria-label="Toggle satellite view" aria-pressed={satellite} onClick={() => setSatellite(v => !v)}><Layers /></Button><Button size="icon" variant="outline" title="Reset map" aria-label="Reset map" onClick={() => { setReset(v => v + 1); setSelected(null); }}><RotateCcw /></Button></div>
     <div className="absolute bottom-7 left-3 right-3 z-20 flex max-w-lg items-center justify-between gap-3 rounded-md border bg-background px-4 py-3 shadow-md"><div><p className="text-sm font-semibold">{districts.length} districts · <span className="capitalize">{sector === "all" ? "All sectors" : sector}</span></p><p className="text-xs text-muted-foreground">Prototype coverage · not a national inventory</p></div><Button asChild variant="ghost" size="sm"><Link to="/achievements?tab=programmes">Projects<ArrowUpRight className="h-4 w-4" /></Link></Button></div>
-    <DistrictPanel key={selected?.id || "closed"} district={selected} onClose={() => setSelected(null)} selectedSector={sector} />
+    <DistrictPanel key={selected?.id || "closed"} district={selected} onClose={closeDistrict} selectedSector={sector} />
   </div></ErrorBoundary>;
 }
